@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ArrowUpRight, ArrowDown, Menu, X } from "lucide-react";
 import portrait from "@/assets/portrait.png.asset.json";
 import { LINKS, timeline, projects, credentials, skills, notes } from "@/data/portfolio";
@@ -32,21 +32,66 @@ const NAV = [
   ["Contact", "#contact"],
 ];
 
+function Letters({ text }: { text: string }) {
+  return (
+    <span className="hover-letters" aria-label={text}>
+      {text.split("").map((c, i) => (
+        <span key={i} aria-hidden style={{ transitionDelay: `${i * 18}ms` }}>
+          {c === " " ? "\u00a0" : c}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 function SectionHead({ idx, label, title }: { idx: string; label: string; title: string }) {
   return (
-    <div className="mb-14 md:mb-20">
+    <div data-reveal className="mb-14 md:mb-20">
       <p className="label text-primary">
         {idx} / {label}
       </p>
-      <h2 className="mt-5 max-w-4xl font-serif text-5xl leading-[0.95] md:text-7xl">{title}</h2>
+      <h2 className="mt-5 max-w-4xl font-serif text-5xl leading-[0.95] md:text-7xl" aria-label={title}>
+        {title.split(" ").map((w, i) => (
+          <span key={i} className="word" aria-hidden>
+            <span style={{ "--d": `${i * 70}ms` } as React.CSSProperties}>{w}&nbsp;</span>
+          </span>
+        ))}
+      </h2>
     </div>
   );
 }
 
 function Index() {
   const [open, setOpen] = useState(false);
+  const [sy, setSy] = useState(0);
+  const [progress, setProgress] = useState(0);
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const y = window.scrollY;
+        if (!reduce) setSy(Math.min(y, 900));
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        setProgress(max > 0 ? y / max : 0);
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))),
+      { threshold: 0.15 },
+    );
+    document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      io.disconnect();
+    };
+  }, []);
   return (
     <div className="bg-background text-foreground">
+      <div className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-primary" style={{ transform: `scaleX(${progress})` }} />
       {/* NAV */}
       <header className="fixed inset-x-0 top-4 z-50 px-4">
         <nav className="mx-auto flex max-w-6xl items-center justify-between rounded-full border border-border bg-background/70 px-5 py-3 backdrop-blur-md">
@@ -109,17 +154,24 @@ function Index() {
         </div>
 
         <div className="relative mx-auto flex flex-1 flex-col items-center justify-end px-6">
-          <img
-            src={portrait.url}
-            alt="Portrait of Nirdip Sijapati"
-            className="rise w-[min(78vw,420px)] grayscale contrast-125 [mask-image:radial-gradient(circle_at_50%_42%,black_45%,transparent_72%)]"
-          />
+          <div style={{ transform: `translateY(${sy * 0.25}px) scale(${1 + sy * 0.0003})`, opacity: Math.max(0, 1 - sy / 700) }}>
+            <img
+              src={portrait.url}
+              alt="Portrait of Nirdip Sijapati"
+              className="rise w-[min(78vw,420px)] grayscale contrast-125 transition-[filter] duration-700 hover:grayscale-0 [mask-image:radial-gradient(circle_at_50%_42%,black_45%,transparent_72%)]"
+            />
+          </div>
           <p className="label -mt-6 text-muted-foreground">A civil engineering undergraduate</p>
           <h1
             className="rise mt-2 whitespace-nowrap text-center font-serif text-[15vw] leading-[0.85] tracking-tight md:text-[10.5rem]"
             style={{ animationDelay: "0.2s" }}
           >
-            Nirdip <em className="text-primary">Sijapati</em>
+            <span className="inline-block" style={{ transform: `translateX(${-sy * 0.4}px)` }}>
+              <Letters text="Nirdip" />
+            </span>{" "}
+            <em className="inline-block text-primary" style={{ transform: `translateX(${sy * 0.4}px)` }}>
+              <Letters text="Sijapati" />
+            </em>
           </h1>
         </div>
 
@@ -143,6 +195,20 @@ function Index() {
           <span>Building in public</span>
         </div>
       </section>
+
+      <div className="overflow-hidden border-y border-border py-6" aria-hidden>
+        <div className="marquee flex w-max gap-12 whitespace-nowrap font-serif text-5xl italic text-muted-foreground md:text-7xl">
+          {[0, 1].map((k) => (
+            <div key={k} className="flex gap-12">
+              {["Surveying", "Design", "Computation", "Fieldwork", "Hydraulics", "Building in public"].map((w) => (
+                <span key={w} className="flex items-center gap-12">
+                  {w} <span className="text-primary">✦</span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
 
       <main className="mx-auto max-w-6xl px-6">
         {/* ABOUT */}
@@ -189,7 +255,7 @@ function Index() {
           <SectionHead idx="03" label="Journey" title="Learning. Applying. Improving." />
           <ol className="relative ml-3 border-l border-border">
             {timeline.map((t, i) => (
-              <li key={t.title} className="relative pb-12 pl-10 last:pb-0">
+              <li key={t.title} data-reveal style={{ "--d": `${i * 80}ms` } as React.CSSProperties} className="relative pb-12 pl-10 last:pb-0">
                 <span className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-primary" />
                 <p className="label text-muted-foreground">
                   {String(i + 1).padStart(2, "0")} {t.date && `· ${t.date}`}
@@ -209,11 +275,13 @@ function Index() {
           </p>
           <div className="divide-y divide-border border-y border-border">
             {projects.map((p) => (
-              <article key={p.no} className="group grid gap-8 py-12 md:grid-cols-[80px_1fr_1fr]">
-                <span className="font-serif text-4xl italic text-primary">{p.no}</span>
+              <article key={p.no} data-reveal className="group grid gap-8 py-12 transition-colors hover:bg-card/60 md:grid-cols-[80px_1fr_1fr] md:px-4">
+                <span className="font-serif text-4xl italic text-primary transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-125">{p.no}</span>
                 <div>
                   <p className="label text-muted-foreground">{p.category}</p>
-                  <h3 className="mt-3 font-serif text-4xl md:text-5xl">{p.title}</h3>
+                  <h3 className="mt-3 font-serif text-4xl transition-transform duration-500 group-hover:translate-x-3 md:text-5xl">
+                    <Letters text={p.title} />
+                  </h3>
                   <p className="mt-4 text-muted-foreground">{p.summary}</p>
                   {p.details.length > 0 && (
                     <ul className="mt-6 space-y-1.5 text-sm">
