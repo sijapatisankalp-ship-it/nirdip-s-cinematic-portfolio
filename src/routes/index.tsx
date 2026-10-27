@@ -166,7 +166,7 @@ function Index() {
               </p>
             </div>
             <figure className="overflow-hidden rounded-sm border border-border">
-              <img src={projects[1].image} alt="Survey camp team at ERC Dharan" loading="lazy" className="h-full w-full object-cover grayscale-[40%]" />
+              <img src={projects[1]?.image} alt="Survey camp team at ERC Dharan" loading="lazy" className="h-full w-full object-cover grayscale-[40%]" />
             </figure>
           </div>
           <dl className="mt-16 grid grid-cols-2 border-y border-border md:grid-cols-4">
