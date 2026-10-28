@@ -1,6 +1,13 @@
 // Edit this file to update the portfolio. Only add verified facts.
 import hackathon from "@/assets/hackathon.png.asset.json";
 import surveyCamp from "@/assets/survey-camp.png.asset.json";
+import basicAi from "@/assets/basic-ai.png.asset.json";
+import gitGithub from "@/assets/git-github.png.asset.json";
+import productAi from "@/assets/product-school-ai.png.asset.json";
+import promptPrototype from "@/assets/prompt-to-prototype.png.asset.json";
+import googleAgents from "@/assets/google-ai-agents.png.asset.json";
+import civilMl from "@/assets/civil-engineering-ml.png.asset.json";
+import canvaAi from "@/assets/canva-ai-essentials.png.asset.json";
 
 export const LINKS = {
   linkedin: "https://www.linkedin.com/in/nirdip-sijapati-043a15391/",
@@ -91,7 +98,15 @@ export type Credential = {
   description?: string;
 };
 // Add certificates exactly as they appear on LinkedIn / the certificate itself.
-export const credentials: Credential[] = [];
+export const credentials: Credential[] = [
+  { title: "AI Essentials 2026", issuer: "Canva Design School", date: "October 23, 2026", category: "Design and Creativity", image: canvaAi.url },
+  { title: "Machine Learning & Artificial Intelligence with Python", issuer: "CESS Nepal · AADHAR 2082, Pulchowk Campus", category: "Workshops and Training", description: "15-day intensive workshop tailored for civil engineering applications, held from December 28, 2025.", image: civilMl.url },
+  { title: "5-Day AI Agents Intensive Course with Google", issuer: "Kaggle · Google", date: "December 18, 2025", category: "Artificial Intelligence", image: googleAgents.url },
+  { title: "Startup School: Prompt to Prototype", issuer: "Google for Startups", date: "December 15, 2025", category: "Workshops and Training", image: promptPrototype.url },
+  { title: "Artificial Intelligence Micro-Certification", issuer: "Product School", category: "Artificial Intelligence", image: productAi.url },
+  { title: "Basic AI Course", issuer: "Technology Channel Pvt. Ltd.", date: "December 2, 2025", category: "Artificial Intelligence", image: basicAi.url },
+  { title: "Git and GitHub Course", issuer: "Technology Channel Pvt. Ltd.", date: "November 22, 2025", category: "Programming and Development", image: gitGithub.url },
+];
 
 export const skills = [
   { group: "Civil Engineering", items: [["Surveying & field documentation", "Project experience"], ["Topographic mapping", "Project experience"], ["Hydraulics & water coursework", "Learning"], ["Engineering calculations & reporting", "Practicing"]] },

@@ -116,7 +116,7 @@ body { font-family: var(--font-sans); overflow-x: hidden; -webkit-font-smoothing
 @utility label {
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  letter-spacing: 0.22em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
@@ -135,6 +135,26 @@ body { font-family: var(--font-sans); overflow-x: hidden; -webkit-font-smoothing
 @utility marquee { animation: marquee 30s linear infinite; }
 .hover-letters span { display: inline-block; transition: transform .4s cubic-bezier(.2,.7,.2,1), color .4s; }
 .hover-letters:hover span { transform: translateY(-0.12em); color: var(--primary); }
+.section-heading { margin-bottom: 3.5rem; }
+.section-name { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.25rem; }
+.section-name h2 { font-family: var(--font-sans); font-size: 2.25rem; line-height: 1.2; font-weight: 500; }
+.section-name .label { font-size: 0.875rem; }
+.section-statement { max-width: 56rem; font-family: var(--font-serif); font-size: 2.5rem; line-height: 1.1; }
+.portfolio-copy { font-size: 1.125rem; line-height: 1.8; }
+.interactive-copy { transition: color .3s, transform .4s; }
+.interactive-copy:hover { color: var(--foreground); transform: translateX(4px); }
+.journey-item { transition: border-color .4s; }
+.journey-item h3 { transition: color .3s, transform .4s; }
+.journey-item:hover h3 { color: var(--primary); transform: translateX(6px); }
+.certificate-preview { height: 19rem; object-fit: contain; width: 100%; }
+.portfolio-nav a[aria-current="location"] { color: var(--primary); }
+.portfolio-nav a[aria-current="location"]::after { width: 100%; }
+@media (min-width: 768px) {
+  .section-heading { margin-bottom: 4rem; }
+  .section-name h2 { font-size: 3rem; }
+  .section-statement { font-size: 3.5rem; }
+  .portfolio-copy { font-size: 1.25rem; }
+}
 @media (prefers-reduced-motion: reduce) {
   [data-reveal], .word > span { opacity: 1 !important; transform: none !important; }
 }
