@@ -1,6 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import React, { useEffect, useState } from "react";
-import { ArrowUpRight, ArrowDown, Menu, X } from "lucide-react";
+import { ArrowUpRight, ArrowDown, Menu, X, Maximize2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import type { Credential } from "@/data/portfolio";
 import portrait from "@/assets/portrait.png.asset.json";
 import { LINKS, timeline, projects, credentials, skills, notes } from "@/data/portfolio";
 
@@ -46,23 +49,26 @@ function Letters({ text }: { text: string }) {
 
 function SectionHead({ idx, label, title }: { idx: string; label: string; title: string }) {
   return (
-    <div data-reveal className="mb-14 md:mb-20">
-      <p className="label !text-sm text-primary md:!text-base">
-        {idx} / {label}
-      </p>
-      <h2 className="mt-5 max-w-4xl font-serif text-5xl leading-[0.95] md:text-7xl" aria-label={title}>
+    <div data-reveal className="section-heading">
+      <div className="section-name">
+        <span className="label text-primary">{idx} /</span>
+        <h2><Letters text={label} /></h2>
+      </div>
+      <p className="section-statement" aria-label={title}>
         {title.split(" ").map((w, i) => (
           <span key={i} className="word" aria-hidden>
             <span style={{ "--d": `${i * 70}ms` } as React.CSSProperties}>{w}&nbsp;</span>
           </span>
         ))}
-      </h2>
+      </p>
     </div>
   );
 }
 
 function Index() {
   const [open, setOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("#top");
+  const [selectedCertificate, setSelectedCertificate] = useState<Credential | null>(null);
   const [sy, setSy] = useState(0);
   const [progress, setProgress] = useState(0);
   useEffect(() => {
@@ -84,7 +90,15 @@ function Index() {
       { threshold: 0.15 },
     );
     document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setActiveSection(`#${entry.target.id}`);
+      });
+    }, { rootMargin: "-15% 0px -55% 0px", threshold: 0 });
+    document.querySelectorAll("section[id]").forEach((section) => sectionObserver.observe(section));
     return () => {
+      cancelAnimationFrame(raf);
+      sectionObserver.disconnect();
       window.removeEventListener("scroll", onScroll);
       io.disconnect();
     };
@@ -98,10 +112,10 @@ function Index() {
           <a href="#top" className="font-serif text-xl">
             Nirdip Sijapati
           </a>
-          <ul className="hidden items-center gap-7 text-base text-muted-foreground md:flex">
+          <ul className="hidden portfolio-nav items-center gap-5 text-lg text-muted-foreground md:flex">
             {NAV.map(([l, h]) => (
               <li key={h}>
-                <a href={h} className="relative transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-primary after:transition-all hover:text-foreground hover:after:w-full">
+                <a href={h} aria-current={activeSection === h ? "location" : undefined} className="relative transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-primary after:transition-all hover:text-foreground hover:after:w-full">
                   {l}
                 </a>
               </li>
@@ -113,9 +127,9 @@ function Index() {
           >
             Let's talk <ArrowUpRight className="h-4 w-4" />
           </a>
-          <button className="md:hidden" aria-label="Toggle menu" onClick={() => setOpen(!open)}>
+          <Button variant="ghost" size="icon" className="md:hidden" aria-label="Toggle menu" onClick={() => setOpen(!open)}>
             {open ? <X /> : <Menu />}
-          </button>
+          </Button>
         </nav>
         {open && (
           <ul className="mx-auto mt-2 max-w-6xl rounded-2xl border border-border bg-background/95 p-5 md:hidden">
@@ -163,7 +177,7 @@ function Index() {
           </div>
           <p className="label -mt-6 text-muted-foreground">A civil engineering undergraduate</p>
           <h1
-            className="rise mt-2 whitespace-nowrap text-center font-serif text-[15vw] leading-[0.85] tracking-tight md:text-[10.5rem]"
+            className="rise mt-2 whitespace-nowrap text-center font-serif text-6xl leading-[0.95] sm:text-8xl md:text-[8rem] lg:text-[10.5rem]"
             style={{ animationDelay: "0.2s" }}
           >
             <span className="inline-block" style={{ transform: `translateX(${-sy * 0.4}px)` }}>
@@ -176,7 +190,7 @@ function Index() {
         </div>
 
         <div className="relative mx-auto grid w-full max-w-6xl gap-8 px-6 py-10 md:grid-cols-[1fr_auto] md:items-end">
-          <p className="max-w-md text-muted-foreground">
+          <p className="portfolio-copy interactive-copy max-w-lg text-muted-foreground">
             I explore the intersection of civil engineering, computational thinking and practical design — documenting
             what I learn and building what I can.
           </p>
@@ -197,7 +211,7 @@ function Index() {
       </section>
 
       <div className="overflow-hidden border-y border-border py-6" aria-hidden>
-        <div className="marquee flex w-max gap-12 whitespace-nowrap font-serif text-3xl italic text-muted-foreground hover:[animation-play-state:paused] md:text-4xl">
+        <div className="marquee flex w-max gap-12 whitespace-nowrap font-serif text-2xl italic text-muted-foreground hover:[animation-play-state:paused] md:text-3xl">
           {[0, 1].map((k) => (
             <div key={k} className="flex gap-12">
               {["Surveying", "Design", "Computation", "Fieldwork", "Hydraulics", "Building in public"].map((w) => (
@@ -215,7 +229,7 @@ function Index() {
         <section id="about" className="scroll-mt-24 border-t border-border py-28">
           <SectionHead idx="02" label="About" title="An engineer in progress. A builder by curiosity." />
           <div className="grid gap-12 md:grid-cols-[1.3fr_1fr]">
-            <div data-reveal className="space-y-6 text-lg leading-relaxed text-muted-foreground md:text-xl [&>p]:transition-colors [&>p:hover]:text-foreground">
+            <div data-reveal className="portfolio-copy space-y-6 text-muted-foreground [&>p]:transition-all [&>p:hover]:translate-x-1 [&>p:hover]:text-foreground">
               <p>
                 I'm <span className="text-foreground">Nirdip Sijapati</span>, a civil engineering undergraduate at IOE,
                 Purwanchal Campus, Dharan, Nepal. My interests span civil engineering fundamentals, surveying, engineering
@@ -255,13 +269,13 @@ function Index() {
           <SectionHead idx="03" label="Journey" title="Learning. Applying. Improving." />
           <ol className="relative ml-3 border-l border-border">
             {timeline.map((t, i) => (
-              <li key={t.title} data-reveal style={{ "--d": `${i * 80}ms` } as React.CSSProperties} className="relative pb-12 pl-10 last:pb-0">
+              <li key={t.title} data-reveal style={{ "--d": `${i * 80}ms` } as React.CSSProperties} className="journey-item relative pb-12 pl-10 last:pb-0">
                 <span className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-primary" />
                 <p className="label text-muted-foreground">
                   {String(i + 1).padStart(2, "0")} {t.date && `· ${t.date}`}
                 </p>
                 <h3 className="mt-2 font-serif text-3xl md:text-4xl">{t.title}</h3>
-                <p className="mt-2 max-w-xl text-lg text-muted-foreground transition-colors hover:text-foreground">{t.detail}</p>
+                <p className="portfolio-copy interactive-copy mt-3 max-w-2xl text-muted-foreground">{t.detail}</p>
               </li>
             ))}
           </ol>
@@ -269,8 +283,8 @@ function Index() {
 
         {/* WORK */}
         <section id="work" className="scroll-mt-24 border-t border-border py-28">
-          <SectionHead idx="04" label="Selected Work" title="Selected Work." />
-          <p className="-mt-12 mb-16 max-w-lg text-muted-foreground">
+          <SectionHead idx="04" label="Work" title="Engineering, design & digital exploration." />
+          <p className="portfolio-copy interactive-copy -mt-6 mb-12 max-w-2xl text-muted-foreground">
             Engineering practice, design exploration and digital experimentation.
           </p>
           <div className="divide-y divide-border border-y border-border">
@@ -279,12 +293,12 @@ function Index() {
                 <span className="font-serif text-4xl italic text-primary transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-125">{p.no}</span>
                 <div>
                   <p className="label text-muted-foreground">{p.category}</p>
-                  <h3 className="mt-3 font-serif text-4xl transition-transform duration-500 group-hover:translate-x-3 md:text-5xl">
+                  <h3 className="mt-3 break-words font-serif text-3xl transition-transform duration-500 group-hover:translate-x-1 md:text-4xl">
                     <Letters text={p.title} />
                   </h3>
-                  <p className="mt-4 text-lg text-muted-foreground transition-colors group-hover:text-foreground">{p.summary}</p>
+                  <p className="portfolio-copy mt-4 text-muted-foreground transition-colors group-hover:text-foreground">{p.summary}</p>
                   {p.details.length > 0 && (
-                    <ul className="mt-6 space-y-2 text-base">
+                    <ul className="mt-6 space-y-2 text-lg leading-relaxed">
                       {p.details.map((d) => (
                         <li key={d} className="flex gap-3 transition-transform duration-300 hover:translate-x-2">
                           <span className="text-primary">—</span>
@@ -323,22 +337,21 @@ function Index() {
               </a>
             </div>
           ) : (
-            <div className="grid gap-px bg-border md:grid-cols-2">
+            <div className="grid gap-x-10 gap-y-14 md:grid-cols-2">
               {credentials.map((c) => (
-                <div key={c.title} className="bg-background p-8">
-                  <p className="label text-primary">{c.category}</p>
-                  <h3 className="mt-3 font-serif text-3xl">{c.title}</h3>
-                  <p className="mt-2 text-muted-foreground">
-                    {c.issuer}
-                    {c.date && ` · ${c.date}`}
-                  </p>
-                  {c.description && <p className="mt-3 text-sm text-muted-foreground">{c.description}</p>}
-                  {c.url && (
-                    <a href={c.url} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-1 text-sm text-primary hover:underline">
-                      View certificate <ArrowUpRight className="h-4 w-4" />
-                    </a>
+                <article key={c.title} data-reveal className="group min-w-0 border-b border-border pb-8">
+                  {c.image && (
+                    <Button variant="ghost" onClick={() => setSelectedCertificate(c)} aria-label={`Open ${c.title} certificate`} className="relative mb-6 h-auto w-full overflow-hidden rounded-sm border border-border bg-card p-3 hover:bg-secondary">
+                      <img src={c.image} alt={`${c.title} certificate awarded to Nirdip Sijapati`} loading="lazy" className="certificate-preview transition-transform duration-500 group-hover:scale-[1.02]" />
+                      <span className="absolute bottom-4 right-4 bg-background p-2 text-primary"><Maximize2 /></span>
+                    </Button>
                   )}
-                </div>
+                  <p className="label text-primary">{c.category}</p>
+                  <h3 className="mt-3 font-serif text-3xl leading-tight transition-colors group-hover:text-primary md:text-4xl">{c.title}</h3>
+                  <p className="mt-3 text-lg leading-relaxed text-muted-foreground">{c.issuer}{c.date && ` · ${c.date}`}</p>
+                  {c.description && <p className="interactive-copy mt-3 text-lg leading-relaxed text-muted-foreground">{c.description}</p>}
+                  {c.url && <Button asChild variant="link" className="mt-4 px-0"><a href={c.url} target="_blank" rel="noreferrer">View credential <ArrowUpRight /></a></Button>}
+                </article>
               ))}
             </div>
           )}
@@ -353,7 +366,7 @@ function Index() {
                 <h3 className="border-b border-border pb-4 font-serif text-3xl italic">{g.group}</h3>
                 <ul className="mt-4 divide-y divide-border">
                   {g.items.map(([s, lvl]) => (
-                    <li key={s} className="flex items-baseline justify-between gap-4 py-3 text-base transition-all duration-300 hover:translate-x-2 hover:text-primary">
+                    <li key={s} className="flex flex-wrap items-baseline justify-between gap-2 py-4 text-lg transition-all duration-300 hover:translate-x-2 hover:text-primary">
                       <span>{s}</span>
                       <span className="label shrink-0 text-muted-foreground">{lvl}</span>
                     </li>
@@ -368,7 +381,7 @@ function Index() {
         <section className="border-t border-border py-28">
           <SectionHead idx="07" label="Field Notes" title="Notes from the process." />
           {notes.length === 0 ? (
-            <p className="text-muted-foreground">First entries coming soon — surveying observations, hydraulics and engineering computation.</p>
+            <p className="portfolio-copy interactive-copy text-muted-foreground">First entries coming soon — surveying observations, hydraulics and engineering computation.</p>
           ) : (
             <div className="grid gap-8 md:grid-cols-3">
               {notes.map((n) => (
@@ -385,11 +398,8 @@ function Index() {
 
       {/* CONTACT */}
       <section id="contact" className="scroll-mt-24 border-t border-border px-6 py-32 text-center">
-        <p className="label text-primary">08 / Contact</p>
-        <h2 className="mx-auto mt-6 max-w-5xl font-serif text-6xl leading-[0.9] md:text-[8rem]">
-          Have something <em className="text-primary">worth building?</em>
-        </h2>
-        <p className="mx-auto mt-8 max-w-xl text-muted-foreground">
+        <SectionHead idx="08" label="Contact" title="Have something worth building?" />
+        <p className="portfolio-copy interactive-copy mx-auto max-w-2xl text-muted-foreground">
           I'm interested in connecting with people who value engineering, practical learning, thoughtful design and useful technology.
         </p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
@@ -404,6 +414,13 @@ function Index() {
           </a>
         </div>
       </section>
+      <Dialog open={selectedCertificate !== null} onOpenChange={(isOpen) => { if (!isOpen) setSelectedCertificate(null); }}>
+        <DialogContent className="z-[70] max-h-[92dvh] w-[calc(100%-2rem)] max-w-5xl overflow-y-auto rounded-sm p-4 sm:p-6">
+          <DialogTitle className="pr-8 text-xl leading-snug">{selectedCertificate?.title}</DialogTitle>
+          <DialogDescription>{selectedCertificate?.issuer}{selectedCertificate?.date && ` · ${selectedCertificate.date}`}</DialogDescription>
+          {selectedCertificate?.image && <img src={selectedCertificate.image} alt={`${selectedCertificate.title} full certificate`} className="max-h-[70dvh] w-full object-contain" />}
+        </DialogContent>
+      </Dialog>
       <footer className="border-t border-border px-6 py-8">
         <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 label text-muted-foreground">
           <span className="font-serif text-lg normal-case tracking-normal text-foreground">Nirdip Sijapati</span>
