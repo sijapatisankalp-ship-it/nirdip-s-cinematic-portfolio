@@ -47,7 +47,7 @@ function Letters({ text }: { text: string }) {
 function SectionHead({ idx, label, title }: { idx: string; label: string; title: string }) {
   return (
     <div data-reveal className="mb-14 md:mb-20">
-      <p className="label text-primary">
+      <p className="label !text-sm text-primary md:!text-base">
         {idx} / {label}
       </p>
       <h2 className="mt-5 max-w-4xl font-serif text-5xl leading-[0.95] md:text-7xl" aria-label={title}>
@@ -98,10 +98,10 @@ function Index() {
           <a href="#top" className="font-serif text-xl">
             Nirdip Sijapati
           </a>
-          <ul className="hidden items-center gap-7 text-sm text-muted-foreground md:flex">
+          <ul className="hidden items-center gap-7 text-base text-muted-foreground md:flex">
             {NAV.map(([l, h]) => (
               <li key={h}>
-                <a href={h} className="transition-colors hover:text-foreground">
+                <a href={h} className="relative transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-primary after:transition-all hover:text-foreground hover:after:w-full">
                   {l}
                 </a>
               </li>
@@ -197,12 +197,12 @@ function Index() {
       </section>
 
       <div className="overflow-hidden border-y border-border py-6" aria-hidden>
-        <div className="marquee flex w-max gap-12 whitespace-nowrap font-serif text-5xl italic text-muted-foreground md:text-7xl">
+        <div className="marquee flex w-max gap-12 whitespace-nowrap font-serif text-3xl italic text-muted-foreground hover:[animation-play-state:paused] md:text-4xl">
           {[0, 1].map((k) => (
             <div key={k} className="flex gap-12">
               {["Surveying", "Design", "Computation", "Fieldwork", "Hydraulics", "Building in public"].map((w) => (
                 <span key={w} className="flex items-center gap-12">
-                  {w} <span className="text-primary">✦</span>
+                  <span className="cursor-default transition-all duration-300 hover:scale-110 hover:text-primary">{w}</span> <span className="text-primary">✦</span>
                 </span>
               ))}
             </div>
@@ -215,7 +215,7 @@ function Index() {
         <section id="about" className="scroll-mt-24 border-t border-border py-28">
           <SectionHead idx="02" label="About" title="An engineer in progress. A builder by curiosity." />
           <div className="grid gap-12 md:grid-cols-[1.3fr_1fr]">
-            <div className="space-y-6 text-lg leading-relaxed text-muted-foreground">
+            <div data-reveal className="space-y-6 text-lg leading-relaxed text-muted-foreground md:text-xl [&>p]:transition-colors [&>p:hover]:text-foreground">
               <p>
                 I'm <span className="text-foreground">Nirdip Sijapati</span>, a civil engineering undergraduate at IOE,
                 Purwanchal Campus, Dharan, Nepal. My interests span civil engineering fundamentals, surveying, engineering
@@ -261,7 +261,7 @@ function Index() {
                   {String(i + 1).padStart(2, "0")} {t.date && `· ${t.date}`}
                 </p>
                 <h3 className="mt-2 font-serif text-3xl md:text-4xl">{t.title}</h3>
-                <p className="mt-2 max-w-xl text-muted-foreground">{t.detail}</p>
+                <p className="mt-2 max-w-xl text-lg text-muted-foreground transition-colors hover:text-foreground">{t.detail}</p>
               </li>
             ))}
           </ol>
@@ -282,11 +282,11 @@ function Index() {
                   <h3 className="mt-3 font-serif text-4xl transition-transform duration-500 group-hover:translate-x-3 md:text-5xl">
                     <Letters text={p.title} />
                   </h3>
-                  <p className="mt-4 text-muted-foreground">{p.summary}</p>
+                  <p className="mt-4 text-lg text-muted-foreground transition-colors group-hover:text-foreground">{p.summary}</p>
                   {p.details.length > 0 && (
-                    <ul className="mt-6 space-y-1.5 text-sm">
+                    <ul className="mt-6 space-y-2 text-base">
                       {p.details.map((d) => (
-                        <li key={d} className="flex gap-3">
+                        <li key={d} className="flex gap-3 transition-transform duration-300 hover:translate-x-2">
                           <span className="text-primary">—</span>
                           {d}
                         </li>
@@ -353,7 +353,7 @@ function Index() {
                 <h3 className="border-b border-border pb-4 font-serif text-3xl italic">{g.group}</h3>
                 <ul className="mt-4 divide-y divide-border">
                   {g.items.map(([s, lvl]) => (
-                    <li key={s} className="flex items-baseline justify-between gap-4 py-3 text-sm">
+                    <li key={s} className="flex items-baseline justify-between gap-4 py-3 text-base transition-all duration-300 hover:translate-x-2 hover:text-primary">
                       <span>{s}</span>
                       <span className="label shrink-0 text-muted-foreground">{lvl}</span>
                     </li>
