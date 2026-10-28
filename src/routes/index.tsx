@@ -48,11 +48,16 @@ function Letters({ text }: { text: string }) {
 }
 
 function SectionHead({ idx, label, title }: { idx: string; label: string; title: string }) {
+  const [pop, setPop] = useState(0);
   return (
     <div data-reveal className="section-heading">
       <div className="section-name">
         <span className="label text-primary">{idx} /</span>
-        <h2><Letters text={label} /></h2>
+        <h2>
+          <Button key={pop} variant="ghost" className="section-title-button" aria-label={`${label} — replay effect`} onClick={() => setPop((value) => value + 1)}>
+            <Letters text={label} />
+          </Button>
+        </h2>
       </div>
       <p className="section-statement" aria-label={title}>
         {title.split(" ").map((w, i) => (
@@ -86,7 +91,14 @@ function Index() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     const io = new IntersectionObserver(
-      (es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))),
+      (es) => es.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          if (!e.target.classList.contains("section-heading")) io.unobserve(e.target);
+        } else if (e.target.classList.contains("section-heading")) {
+          e.target.classList.remove("in");
+        }
+      }),
       { threshold: 0.15 },
     );
     document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));

@@ -62,10 +62,20 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-about-accent: var(--about-accent);
+  --color-journey-accent: var(--journey-accent);
+  --color-work-accent: var(--work-accent);
+  --color-credentials-accent: var(--credentials-accent);
+  --color-contact-accent: var(--contact-accent);
 }
 
 :root {
   --radius: 0.25rem;
+  --about-accent: oklch(0.82 0.14 175);
+  --journey-accent: oklch(0.85 0.16 90);
+  --work-accent: oklch(0.75 0.18 25);
+  --credentials-accent: oklch(0.8 0.12 235);
+  --contact-accent: oklch(0.8 0.16 345);
   --background: oklch(0.12 0 0);
   --foreground: oklch(0.955 0.007 75);
   --card: oklch(0.15 0.002 60);
@@ -149,6 +159,54 @@ body { font-family: var(--font-sans); overflow-x: hidden; -webkit-font-smoothing
 .certificate-preview { height: 19rem; object-fit: contain; width: 100%; }
 .portfolio-nav a[aria-current="location"] { color: var(--primary); }
 .portfolio-nav a[aria-current="location"]::after { width: 100%; }
+#about { --section-accent: var(--about-accent); }
+#journey { --section-accent: var(--journey-accent); }
+#work { --section-accent: var(--work-accent); }
+#credentials { --section-accent: var(--credentials-accent); }
+#contact { --section-accent: var(--contact-accent); }
+section[id]:not(#top) { --primary: var(--section-accent); --ring: var(--section-accent); }
+.section-title-button {
+  position: relative; height: auto; padding: 0.15rem 0; border-radius: 0;
+  color: var(--section-accent, var(--primary)); font: inherit; white-space: normal;
+  transform-origin: left center;
+}
+.section-title-button:hover, .section-title-button:focus-visible { background: transparent; color: var(--section-accent, var(--primary)); }
+.section-title-button::after {
+  content: ""; position: absolute; left: 0; bottom: -0.25rem; width: 100%; height: 3px;
+  background: currentColor; transform: scaleX(0.15); transform-origin: left;
+  opacity: .6; transition: transform .45s, opacity .3s;
+}
+.section-title-button:hover::after, .section-title-button:focus-visible::after { transform: scaleX(1); opacity: 1; }
+.section-title-button .hover-letters:hover span { color: inherit; transform: translateY(-0.16em) rotate(-3deg) scale(1.06); }
+@keyframes section-pop {
+  0% { opacity: 0; transform: translateY(20px) scale(.78); }
+  55% { opacity: 1; transform: translateY(-5px) scale(1.055); }
+  78% { transform: translateY(2px) scale(.985); }
+  100% { opacity: 1; transform: none; }
+}
+.section-heading.in .section-title-button { animation: section-pop .75s cubic-bezier(.2,.7,.2,1) both; }
+#contact .section-name { justify-content: center; }
+#contact .section-title-button { transform-origin: center; }
+#contact .section-title-button::after { transform-origin: center; }
+#contact .section-statement { margin-inline: auto; }
+#about dl > div { transition: background .3s, transform .3s; }
+#about dl > div:hover { background: color-mix(in oklab, var(--section-accent) 8%, transparent); transform: translateY(-4px); }
+#work article:hover, #credentials article:hover { border-color: var(--section-accent); }
+#credentials article { transition: border-color .4s; }
+#credentials article > button { transition: border-color .3s, transform .4s, background .3s; }
+#credentials article > button:hover { border-color: var(--section-accent); transform: translateY(-5px); }
+#contact a { transition: color .3s, border-color .3s, transform .3s; }
+#contact a:hover { transform: translateY(-5px); }
+.portfolio-nav a[href="#about"] { --nav-accent: var(--about-accent); }
+.portfolio-nav a[href="#journey"] { --nav-accent: var(--journey-accent); }
+.portfolio-nav a[href="#work"] { --nav-accent: var(--work-accent); }
+.portfolio-nav a[href="#credentials"] { --nav-accent: var(--credentials-accent); }
+.portfolio-nav a[href="#contact"] { --nav-accent: var(--contact-accent); }
+.portfolio-nav a:hover, .portfolio-nav a[aria-current="location"] { color: var(--nav-accent); }
+.portfolio-nav a::after { background: var(--nav-accent); }
+.marquee > div > span:nth-child(3n+1) { color: var(--about-accent); }
+.marquee > div > span:nth-child(3n+2) { color: var(--journey-accent); }
+.marquee > div > span:nth-child(3n) { color: var(--contact-accent); }
 @media (min-width: 768px) {
   .section-heading { margin-bottom: 4rem; }
   .section-name h2 { font-size: 3rem; }
