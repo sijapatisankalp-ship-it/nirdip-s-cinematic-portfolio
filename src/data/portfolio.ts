@@ -9,8 +9,11 @@ import googleAgents from "@/assets/google-ai-agents.png.asset.json";
 import civilMl from "@/assets/civil-engineering-ml.png.asset.json";
 import canvaAi from "@/assets/canva-ai-essentials.png.asset.json";
 import shardukholaBridge from "@/assets/shardukhola-bridge-survey.png.asset.json";
-import computationWorkspace from "@/assets/engineering-computation-workspace.png.asset.json";
 import canvaWorkspace from "@/assets/canva-creative-workspace-portfolio.png.asset.json";
+import canvaDashboard from "@/assets/canva-dashboard.png.asset.json";
+import gestureControl from "@/assets/gesture-control-motion.png.asset.json";
+import abramsLaw from "@/assets/abrams-law-plot.png.asset.json";
+import pythonNationality from "@/assets/python-nationality-program.png.asset.json";
 
 export const LINKS = {
   linkedin: "https://www.linkedin.com/in/nirdip-sijapati-043a15391/",
@@ -47,6 +50,7 @@ export type Project = {
   status: string;
   summary: string;
   image?: string;
+  images?: string[];
   details: string[];
 };
 export const projects: Project[] = [
@@ -81,19 +85,21 @@ export const projects: Project[] = [
     no: "04",
     title: "Engineering Computation",
     category: "Programming / Digital Tools",
-    status: "Documentation in progress",
-    summary: "Engineering-related programs in Python and C. Verified examples will be added here.",
-    image: computationWorkspace.url,
-    details: ["Problem statement", "Method & code", "Inputs, outputs & verification"],
+    status: "Working examples added",
+    summary: "Real programs and data work — a gesture-control computer vision app, concrete strength data analysis and Python programs.",
+    image: gestureControl.url,
+    images: [gestureControl.url, abramsLaw.url, pythonNationality.url],
+    details: ["Gesture control app — head-tracking computer vision (Action: NEUTRAL / UP / DOWN / LEFT / RIGHT)", "Abrams' Law — water-cement ratio vs compressive strength data plot", "Python programs — input validation, greeting logic and conditionals"],
   },
   {
     no: "05",
     title: "Visual Design & Digital Creativity",
     category: "Visual Communication",
     status: "Curating",
-    summary: "Selected original work in Canva, engineering educational content and technical diagrams.",
+    summary: "Selected original work in Canva — reels, memes and educational designs — plus engineering diagrams and content.",
     image: canvaWorkspace.url,
-    details: ["Canva", "Technical diagrams", "Educational content"],
+    images: [canvaWorkspace.url, canvaDashboard.url],
+    details: ["Canva", "Canva dashboard — reels and designs in progress", "Technical diagrams", "Educational content"],
   },
   {
     no: "06",
