@@ -333,7 +333,7 @@ function Index() {
                   <p className="mt-6 inline-block rounded-full border border-border px-3 py-1 label text-primary">{p.status}</p>
                 </div>
                 {p.image ? (
-                  <Button variant="ghost" onClick={() => setSelectedProject(p)} aria-label={`Open ${p.title} image`} className="relative h-auto w-full overflow-hidden rounded-sm border border-border bg-card p-3 hover:bg-secondary">
+                  <Button variant="ghost" onClick={() => setSelectedProject(p)} aria-label={`Open ${p.title} image`} className="relative mx-auto h-auto w-fit max-w-full overflow-hidden rounded-sm border border-border bg-card p-3 hover:bg-secondary">
                     <img src={p.image} alt={p.title} loading="lazy" className="mx-auto max-h-[20rem] max-w-full object-contain grayscale-[50%] transition duration-700 group-hover:scale-[1.03] group-hover:grayscale-0" />
                     <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-border bg-background/85 px-2.5 py-1 label text-muted-foreground opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                       <Maximize2 className="h-3 w-3" /> View
