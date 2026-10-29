@@ -288,6 +288,16 @@ function Index() {
                 </p>
                 <h3 className="mt-2 font-serif text-3xl md:text-4xl">{t.title}</h3>
                 <p className="portfolio-copy interactive-copy mt-3 max-w-2xl text-muted-foreground">{t.detail}</p>
+                {t.results && (
+                  <ul className="mt-5 flex flex-wrap gap-3">
+                    {t.results.map((r, j) => (
+                      <li key={r.sem} className="result-badge" style={{ "--d": `${j * 90}ms` } as React.CSSProperties}>
+                        <span className="label text-primary">{r.sem}</span>
+                        <span className="text-base">{r.result}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ol>

@@ -15,10 +15,21 @@ export const LINKS = {
   email: "", // add your email, e.g. "hello@nirdipsijapati.com.np"
 };
 
-export type TimelineItem = { title: string; detail: string; date?: string };
+// Semester results: replace "Result to be added" with the real GPA/grade only.
+export type SemesterResult = { sem: string; result: string };
+export type TimelineItem = { title: string; detail: string; date?: string; results?: SemesterResult[] };
 export const timeline: TimelineItem[] = [
   { title: "Undergraduate studies begin", detail: "Bachelor's in Civil Engineering at IOE, Purwanchal Campus, Dharan." },
-  { title: "Semester IV", detail: "Current academic stage — result pending." },
+  {
+    title: "Semester results",
+    detail: "Progress through the civil engineering programme, semester by semester.",
+    results: [
+      { sem: "Semester I", result: "Result to be added" },
+      { sem: "Semester II", result: "Result to be added" },
+      { sem: "Semester III", result: "Result to be added" },
+      { sem: "Semester IV", result: "Result pending" },
+    ],
+  },
   { title: "Survey camp & field documentation", detail: "Field data collection, topographic mapping and team-based survey work at ERC, Dharan." },
   { title: "Coursework & technical problem-solving", detail: "Core civil engineering subjects, hydraulics, calculations and technical reporting." },
   { title: "Programming & AI-related learning", detail: "Python, C, Git/GitHub and AI-assisted workflows." },
