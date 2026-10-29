@@ -332,8 +332,8 @@ function Index() {
                   <p className="mt-6 inline-block rounded-full border border-border px-3 py-1 label text-primary">{p.status}</p>
                 </div>
                 {p.image ? (
-                  <div className="overflow-hidden rounded-sm border border-border">
-                    <img src={p.image} alt={p.title} loading="lazy" className="h-72 w-full object-cover object-top grayscale-[50%] transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
+                  <div className="overflow-hidden rounded-sm border border-border bg-card">
+                    <img src={p.image} alt={p.title} loading="lazy" className="h-72 w-full object-contain p-2 grayscale-[50%] transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
                   </div>
                 ) : (
                   <div className="flex h-72 items-center justify-center rounded-sm border border-dashed border-border label text-muted-foreground">
