@@ -1,14 +1,18 @@
-# Welcome to your Lovable project
+# Nirdip’s Cinematic Portfolio
+
+i want the similar theme portfolio site for me i have given my photo and recent project and you should feature imp things with the certificates posted on linkdin:https://www.linkedin.com/in/nirdip-sijapati-043a15391/ NIRDIP SIJAPATI — CINEMATIC PERSONAL PORTFOLIO
+
+the screen recoridnf is a reference theme for my portdolio
 
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/9a2ca4cf-2a64-46d7-af92-940afc9a5f58).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +24,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
