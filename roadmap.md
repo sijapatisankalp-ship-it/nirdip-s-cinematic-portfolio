@@ -3,5 +3,6 @@
 - [x] Correct section-name hierarchy, supporting-text readability and interactive text effects
 - [x] Add seven uploaded certificates with full-photo viewing
 - [x] Semester results in Journey: I 3.79, II 3.79, III 3.65, IV "Results not published yet"
+- [x] Work-section images: Shardukhola Bridge Survey, Engineering Computation, Visual Design (Canva) with full-image viewer
 - [ ] Canva artwork — blocked: attached Canva image is an AI Essentials certificate, not a separate artwork
-- [ ] Project images (Shardukhola, Computation, Nirmal) — blocked: need real photos from user
+- [ ] Nirmal Project image & details — blocked: need real photo and description from user

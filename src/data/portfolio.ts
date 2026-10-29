@@ -8,6 +8,9 @@ import promptPrototype from "@/assets/prompt-to-prototype.png.asset.json";
 import googleAgents from "@/assets/google-ai-agents.png.asset.json";
 import civilMl from "@/assets/civil-engineering-ml.png.asset.json";
 import canvaAi from "@/assets/canva-ai-essentials.png.asset.json";
+import shardukholaBridge from "@/assets/shardukhola-bridge-survey.png.asset.json";
+import computationWorkspace from "@/assets/engineering-computation-workspace.png.asset.json";
+import canvaWorkspace from "@/assets/canva-creative-workspace-portfolio.png.asset.json";
 
 export const LINKS = {
   linkedin: "https://www.linkedin.com/in/nirdip-sijapati-043a15391/",
@@ -53,6 +56,7 @@ export const projects: Project[] = [
     category: "Surveying / Fieldwork",
     status: "Completed — documentation being added",
     summary: "A detailed bridge survey at Shardukhola, Dharan, carried out by Group E using a total station.",
+    image: shardukholaBridge.url,
     details: ["Location: Shardukhola, Dharan", "Survey date: 2083/01/28", "Team: Group E", "Equipment: Total station", "Purpose: Detailed bridge survey"],
   },
   {
@@ -79,6 +83,7 @@ export const projects: Project[] = [
     category: "Programming / Digital Tools",
     status: "Documentation in progress",
     summary: "Engineering-related programs in Python and C. Verified examples will be added here.",
+    image: computationWorkspace.url,
     details: ["Problem statement", "Method & code", "Inputs, outputs & verification"],
   },
   {
@@ -87,6 +92,7 @@ export const projects: Project[] = [
     category: "Visual Communication",
     status: "Curating",
     summary: "Selected original work in Canva, engineering educational content and technical diagrams.",
+    image: canvaWorkspace.url,
     details: ["Canva", "Technical diagrams", "Educational content"],
   },
   {
