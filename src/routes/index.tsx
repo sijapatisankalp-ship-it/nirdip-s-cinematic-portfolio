@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { ArrowUpRight, ArrowDown, Menu, X, Maximize2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import type { Credential } from "@/data/portfolio";
+import type { Credential, Project } from "@/data/portfolio";
 import portrait from "@/assets/portrait.png.asset.json";
 import { LINKS, timeline, projects, credentials, skills, notes } from "@/data/portfolio";
 
@@ -74,6 +74,7 @@ function Index() {
   const [open, setOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("#top");
   const [selectedCertificate, setSelectedCertificate] = useState<Credential | null>(null);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [sy, setSy] = useState(0);
   const [progress, setProgress] = useState(0);
   useEffect(() => {
@@ -332,11 +333,14 @@ function Index() {
                   <p className="mt-6 inline-block rounded-full border border-border px-3 py-1 label text-primary">{p.status}</p>
                 </div>
                 {p.image ? (
-                  <div className="overflow-hidden rounded-sm border border-border bg-card">
-                    <img src={p.image} alt={p.title} loading="lazy" className="h-72 w-full object-contain p-2 grayscale-[50%] transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
-                  </div>
+                  <Button variant="ghost" onClick={() => setSelectedProject(p)} aria-label={`Open ${p.title} image`} className="relative h-auto w-full overflow-hidden rounded-sm border border-border bg-card p-3 hover:bg-secondary">
+                    <img src={p.image} alt={p.title} loading="lazy" className="mx-auto max-h-[20rem] max-w-full object-contain grayscale-[50%] transition duration-700 group-hover:scale-[1.03] group-hover:grayscale-0" />
+                    <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-border bg-background/85 px-2.5 py-1 label text-muted-foreground opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                      <Maximize2 className="h-3 w-3" /> View
+                    </span>
+                  </Button>
                 ) : (
-                  <div className="flex h-72 items-center justify-center rounded-sm border border-dashed border-border label text-muted-foreground">
+                  <div className="flex min-h-[18rem] items-center justify-center rounded-sm border border-dashed border-border label text-muted-foreground">
                     Images coming soon
                   </div>
                 )}
@@ -441,6 +445,13 @@ function Index() {
           <DialogTitle className="pr-8 text-xl leading-snug">{selectedCertificate?.title}</DialogTitle>
           <DialogDescription>{selectedCertificate?.issuer}{selectedCertificate?.date && ` · ${selectedCertificate.date}`}</DialogDescription>
           {selectedCertificate?.image && <img src={selectedCertificate.image} alt={`${selectedCertificate.title} full certificate`} className="max-h-[70dvh] w-full object-contain" />}
+        </DialogContent>
+      </Dialog>
+      <Dialog open={selectedProject !== null} onOpenChange={(isOpen) => { if (!isOpen) setSelectedProject(null); }}>
+        <DialogContent className="z-[70] max-h-[92dvh] w-[calc(100%-2rem)] max-w-5xl overflow-y-auto rounded-sm p-4 sm:p-6">
+          <DialogTitle className="pr-8 text-xl leading-snug">{selectedProject?.title}</DialogTitle>
+          <DialogDescription>{selectedProject?.category}{selectedProject?.status && ` · ${selectedProject.status}`}</DialogDescription>
+          {selectedProject?.image && <img src={selectedProject.image} alt={`${selectedProject.title} full image`} className="max-h-[70dvh] w-full object-contain" />}
         </DialogContent>
       </Dialog>
       <footer className="border-t border-border px-6 py-8">
