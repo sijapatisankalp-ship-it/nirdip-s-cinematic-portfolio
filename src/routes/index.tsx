@@ -291,7 +291,7 @@ function Index() {
                 {t.results && (
                   <ul className="mt-5 flex flex-wrap gap-3">
                     {t.results.map((r, j) => (
-                      <li key={r.sem} className="result-badge" style={{ "--d": `${j * 90}ms` } as React.CSSProperties}>
+                      <li key={r.sem} className="result-badge" data-pending={!r.result.startsWith("GPA")} style={{ "--d": `${j * 90}ms` } as React.CSSProperties}>
                         <span className="label text-primary">{r.sem}</span>
                         <span className="text-base">{r.result}</span>
                       </li>

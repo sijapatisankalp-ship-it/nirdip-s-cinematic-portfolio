@@ -15,7 +15,7 @@ export const LINKS = {
   email: "", // add your email, e.g. "hello@nirdipsijapati.com.np"
 };
 
-// Semester results: replace "Result to be added" with the real GPA/grade only.
+// Semester results: keep the real GPA/grade only; unpublished semesters say so.
 export type SemesterResult = { sem: string; result: string };
 export type TimelineItem = { title: string; detail: string; date?: string; results?: SemesterResult[] };
 export const timeline: TimelineItem[] = [
