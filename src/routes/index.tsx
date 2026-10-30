@@ -74,7 +74,7 @@ function Index() {
   const [open, setOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("#top");
   const [selectedCertificate, setSelectedCertificate] = useState<Credential | null>(null);
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [selectedProject, setSelectedProject] = useState<{ project: Project; image: string } | null>(null);
   const [sy, setSy] = useState(0);
   const [progress, setProgress] = useState(0);
   useEffect(() => {
@@ -333,12 +333,23 @@ function Index() {
                   <p className="mt-6 inline-block rounded-full border border-border px-3 py-1 label text-primary">{p.status}</p>
                 </div>
                 {p.image ? (
-                  <Button variant="ghost" onClick={() => setSelectedProject(p)} aria-label={`Open ${p.title} image`} className="relative mx-auto h-auto w-fit max-w-full self-center overflow-hidden rounded-sm border border-border bg-card p-3 hover:bg-secondary">
-                    <img src={p.image} alt={p.title} loading="lazy" className="mx-auto max-h-[20rem] max-w-full object-contain grayscale-[50%] transition duration-700 group-hover:scale-[1.03] group-hover:grayscale-0" />
-                    <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-border bg-background/85 px-2.5 py-1 label text-muted-foreground opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                      <Maximize2 className="h-3 w-3" /> View
-                    </span>
-                  </Button>
+                  <div className="flex flex-col gap-3 self-center">
+                    <Button variant="ghost" onClick={() => setSelectedProject({ project: p, image: p.image! })} aria-label={`Open ${p.title} image`} className="relative mx-auto h-auto w-fit max-w-full overflow-hidden rounded-sm border border-border bg-card p-3 hover:bg-secondary">
+                      <img src={p.image} alt={p.title} loading="lazy" className="mx-auto max-h-[20rem] max-w-full object-contain grayscale-[50%] transition duration-700 group-hover:scale-[1.03] group-hover:grayscale-0" />
+                      <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-border bg-background/85 px-2.5 py-1 label text-muted-foreground opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                        <Maximize2 className="h-3 w-3" /> View
+                      </span>
+                    </Button>
+                    {p.images && p.images.length > 1 && (
+                      <div className="grid grid-cols-3 gap-3">
+                        {p.images.map((img, i) => (
+                          <Button key={img} variant="ghost" onClick={() => setSelectedProject({ project: p, image: img })} aria-label={`Open ${p.title} image ${i + 1}`} className="relative h-auto overflow-hidden rounded-sm border border-border bg-card p-1.5 transition duration-300 hover:-translate-y-1 hover:border-primary hover:bg-secondary">
+                            <img src={img} alt={`${p.title} — image ${i + 1}`} loading="lazy" className="h-20 w-full object-cover grayscale-[50%] transition duration-500 hover:grayscale-0" />
+                          </Button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 ) : (
                   <div className="flex min-h-[18rem] items-center justify-center self-center rounded-sm border border-dashed border-border label text-muted-foreground">
                     Images coming soon
@@ -449,9 +460,9 @@ function Index() {
       </Dialog>
       <Dialog open={selectedProject !== null} onOpenChange={(isOpen) => { if (!isOpen) setSelectedProject(null); }}>
         <DialogContent className="z-[70] max-h-[92dvh] w-[calc(100%-2rem)] max-w-5xl overflow-y-auto rounded-sm p-4 sm:p-6">
-          <DialogTitle className="pr-8 text-xl leading-snug">{selectedProject?.title}</DialogTitle>
-          <DialogDescription>{selectedProject?.category}{selectedProject?.status && ` · ${selectedProject.status}`}</DialogDescription>
-          {selectedProject?.image && <img src={selectedProject.image} alt={`${selectedProject.title} full image`} className="max-h-[70dvh] w-full object-contain" />}
+          <DialogTitle className="pr-8 text-xl leading-snug">{selectedProject?.project.title}</DialogTitle>
+          <DialogDescription>{selectedProject?.project.category}{selectedProject?.project.status && ` · ${selectedProject.project.status}`}</DialogDescription>
+          {selectedProject?.image && <img src={selectedProject.image} alt={`${selectedProject.project.title} full image`} className="max-h-[70dvh] w-full object-contain" />}
         </DialogContent>
       </Dialog>
       <footer className="border-t border-border px-6 py-8">
