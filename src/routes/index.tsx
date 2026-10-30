@@ -340,9 +340,9 @@ function Index() {
                         <Maximize2 className="h-3 w-3" /> View
                       </span>
                     </Button>
-                    {p.images && p.images.length > 1 && (
+                    {p.images && p.images.filter((img) => img !== p.image).length > 0 && (
                       <div className="grid grid-cols-3 gap-3">
-                        {p.images.map((img, i) => (
+                        {p.images.filter((img) => img !== p.image).map((img, i) => (
                           <Button key={img} variant="ghost" onClick={() => setSelectedProject({ project: p, image: img })} aria-label={`Open ${p.title} image ${i + 1}`} className="relative h-auto overflow-hidden rounded-sm border border-border bg-card p-1.5 transition duration-300 hover:-translate-y-1 hover:border-primary hover:bg-secondary">
                             <img src={img} alt={`${p.title} — image ${i + 1}`} loading="lazy" className="h-20 w-full object-cover grayscale-[50%] transition duration-500 hover:grayscale-0" />
                           </Button>
