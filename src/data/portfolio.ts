@@ -14,6 +14,8 @@ import canvaDashboard from "@/assets/canva-dashboard.png.asset.json";
 import gestureControl from "@/assets/gesture-control-motion.png.asset.json";
 import abramsLaw from "@/assets/abrams-law-plot.png.asset.json";
 import pythonNationality from "@/assets/python-nationality-program.png.asset.json";
+import moodmirrorWriteup from "@/assets/moodmirror-kaggle-writeup.png.asset.json";
+import moodmirrorCodespace from "@/assets/moodmirror-codespace.png.asset.json";
 
 export const LINKS = {
   linkedin: "https://www.linkedin.com/in/nirdip-sijapati-043a15391/",
@@ -103,11 +105,13 @@ export const projects: Project[] = [
   },
   {
     no: "06",
-    title: "Nirmal Project",
-    category: "Details to be supplied",
-    status: "Project documentation in progress",
-    summary: "Project documentation in progress.",
-    details: [],
+    title: "MoodMirror",
+    category: "AI Agents / Web App",
+    status: "Capstone submitted — Kaggle Agents Intensive",
+    summary: "A vibe-coded web app that detects the user's mood from their face and recommends a matching music playlist — a multi-agent mood-based music recommendation system.",
+    image: moodmirrorWriteup.url,
+    images: [moodmirrorWriteup.url, moodmirrorCodespace.url],
+    details: ["Multi-agent mood detection — tracks the user's emotion and builds a playlist", "Built with Python and Streamlit, developed in GitHub Codespaces", "Spotify integration via spotipy for music recommendations", "Kaggle Agents Intensive capstone — hackathon writeup submitted Nov 24, 2025"],
   },
 ];
 
