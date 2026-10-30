@@ -6,4 +6,4 @@
 - [x] Work-section images: Shardukhola Bridge Survey, Engineering Computation, Visual Design (Canva) with full-image viewer
 - [x] Multi-image galleries: Engineering Computation (gesture app, Abrams plot, Python program), Visual Design (workspace + Canva dashboard)
 - [ ] Canva artwork — blocked: attached Canva image is an AI Essentials certificate, not a separate artwork
-- [ ] Nirmal Project image & details — blocked: need real photo and description from user
+- [x] Replaced Nirmal Project with MoodMirror (Kaggle writeup + Codespace screenshots)
