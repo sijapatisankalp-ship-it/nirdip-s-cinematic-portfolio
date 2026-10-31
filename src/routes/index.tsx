@@ -479,9 +479,39 @@ function Index() {
       </Dialog>
       <Dialog open={selectedProject !== null} onOpenChange={(isOpen) => { if (!isOpen) setSelectedProject(null); }}>
         <DialogContent className="z-[70] max-h-[92dvh] w-[calc(100%-2rem)] max-w-5xl overflow-y-auto rounded-sm p-4 sm:p-6">
-          <DialogTitle className="pr-8 text-xl leading-snug">{selectedProject?.project.title}</DialogTitle>
-          <DialogDescription>{selectedProject?.project.category}{selectedProject?.project.status && ` · ${selectedProject.project.status}`}</DialogDescription>
-          {selectedProject?.image && <img src={selectedProject.image} alt={`${selectedProject.project.title} full image`} className="max-h-[70dvh] w-full object-contain" />}
+          <div className="flex items-start justify-between gap-4 pr-8">
+            <div>
+              <DialogTitle className="text-xl leading-snug">{selectedProject?.project.title}</DialogTitle>
+              <DialogDescription>{selectedProject?.project.category}{selectedProject?.project.status && ` · ${selectedProject.project.status}`}</DialogDescription>
+            </div>
+            {gallery.length > 1 && (
+              <span className="shrink-0 rounded-full border border-border px-3 py-1 label text-muted-foreground">
+                {(selectedProject?.index ?? 0) + 1} / {gallery.length}
+              </span>
+            )}
+          </div>
+          <div className="relative">
+            {galleryImage && <img key={galleryImage} src={galleryImage} alt={`${selectedProject?.project.title} full image`} className="rise max-h-[62dvh] w-full object-contain" />}
+            {gallery.length > 1 && (
+              <>
+                <Button variant="outline" size="icon" onClick={() => stepGallery(-1)} aria-label="Previous image" className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-background/85 transition hover:scale-110 hover:border-primary hover:text-primary">
+                  <ChevronLeft className="h-5 w-5" />
+                </Button>
+                <Button variant="outline" size="icon" onClick={() => stepGallery(1)} aria-label="Next image" className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-background/85 transition hover:scale-110 hover:border-primary hover:text-primary">
+                  <ChevronRight className="h-5 w-5" />
+                </Button>
+              </>
+            )}
+          </div>
+          {gallery.length > 1 && (
+            <div className="flex justify-center gap-2">
+              {gallery.map((img, i) => (
+                <button key={img} onClick={() => setSelectedProject((cur) => (cur ? { ...cur, index: i } : cur))} aria-label={`Show image ${i + 1}`} className={`overflow-hidden rounded-sm border p-0.5 transition duration-300 hover:-translate-y-0.5 ${i === selectedProject?.index ? "border-primary" : "border-border opacity-60 hover:opacity-100"}`}>
+                  <img src={img} alt="" className="h-12 w-16 object-cover" />
+                </button>
+              ))}
+            </div>
+          )}
         </DialogContent>
       </Dialog>
       <footer className="border-t border-border px-6 py-8">
