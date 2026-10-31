@@ -348,17 +348,22 @@ function Index() {
                 </div>
                 {p.image ? (
                   <div className="flex flex-col gap-3 self-center">
-                    <Button variant="ghost" onClick={() => setSelectedProject({ project: p, image: p.image! })} aria-label={`Open ${p.title} image`} className="relative mx-auto h-auto w-fit max-w-full overflow-hidden rounded-sm border border-border bg-card p-3 hover:bg-secondary">
-                      <img src={p.image} alt={p.title} loading="lazy" className="mx-auto max-h-[20rem] max-w-full object-contain grayscale-[50%] transition duration-700 group-hover:scale-[1.03] group-hover:grayscale-0" />
-                      <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-border bg-background/85 px-2.5 py-1 label text-muted-foreground opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                        <Maximize2 className="h-3 w-3" /> View
+                    <Button variant="ghost" onClick={() => setSelectedProject({ project: p, index: 0 })} aria-label={`Open ${p.title} image`} className="work-frame group/frame relative mx-auto h-auto w-fit max-w-full overflow-hidden rounded-sm border border-border bg-card p-3 transition duration-500 hover:-translate-y-1 hover:border-primary/60 hover:shadow-[0_20px_50px_-20px_var(--section-accent,var(--primary))]">
+                      <img src={p.image} alt={p.title} loading="lazy" className="mx-auto max-h-[20rem] max-w-full object-contain grayscale-[50%] transition duration-700 group-hover/frame:scale-[1.04] group-hover/frame:grayscale-0" />
+                      <span className="pointer-events-none absolute inset-3 rounded-sm border border-primary/0 transition duration-500 group-hover/frame:border-primary/40" />
+                      <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-border bg-background/85 px-2.5 py-1 label text-muted-foreground opacity-0 transition duration-300 group-hover/frame:opacity-100">
+                        <Maximize2 className="h-3 w-3" /> View full size
+                      </span>
+                      <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-background/85 px-2.5 py-1 label text-primary">
+                        <Images className="h-3 w-3" /> {(p.images?.length ?? 1)} {p.images && p.images.length > 1 ? "photos" : "photo"}
                       </span>
                     </Button>
-                    {p.images && p.images.filter((img) => img !== p.image).length > 0 && (
+                    {p.images && p.images.length > 1 && (
                       <div className="grid grid-cols-3 gap-3">
-                        {p.images.filter((img) => img !== p.image).map((img, i) => (
-                          <Button key={img} variant="ghost" onClick={() => setSelectedProject({ project: p, image: img })} aria-label={`Open ${p.title} image ${i + 1}`} className="relative h-auto overflow-hidden rounded-sm border border-border bg-card p-1.5 transition duration-300 hover:-translate-y-1 hover:border-primary hover:bg-secondary">
-                            <img src={img} alt={`${p.title} — image ${i + 1}`} loading="lazy" className="h-20 w-full object-cover grayscale-[50%] transition duration-500 hover:grayscale-0" />
+                        {p.images.map((img, i) => (
+                          <Button key={img} variant="ghost" onClick={() => setSelectedProject({ project: p, index: i })} aria-label={`Open ${p.title} image ${i + 1}`} className="group/thumb relative h-auto overflow-hidden rounded-sm border border-border bg-card p-1.5 transition duration-300 hover:-translate-y-1 hover:border-primary hover:bg-secondary hover:shadow-[0_12px_30px_-14px_var(--section-accent,var(--primary))]">
+                            <img src={img} alt={`${p.title} — image ${i + 1}`} loading="lazy" className="h-20 w-full object-cover grayscale-[60%] transition duration-500 group-hover/thumb:scale-110 group-hover/thumb:grayscale-0" />
+                            <span className="absolute bottom-2 right-2 rounded-sm bg-background/85 px-1.5 py-0.5 label text-[0.6rem] text-muted-foreground opacity-0 transition duration-300 group-hover/thumb:opacity-100">{String(i + 1).padStart(2, "0")}</span>
                           </Button>
                         ))}
                       </div>
