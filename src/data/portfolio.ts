@@ -20,7 +20,7 @@ import moodmirrorCodespace from "@/assets/moodmirror-codespace.png.asset.json";
 export const LINKS = {
   linkedin: "https://www.linkedin.com/in/nirdip-sijapati-043a15391/",
   github: "https://github.com/sijapatisankalp-ship-it",
-  email: "", // add your email, e.g. "hello@nirdipsijapati.com.np"
+  email: "nirdipsijapati@gmail.com",
 };
 
 // Semester results: keep the real GPA/grade only; unpublished semesters say so.
