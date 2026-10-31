@@ -4,8 +4,9 @@ import { ArrowUpRight, ArrowDown, Menu, X, Maximize2, ChevronLeft, ChevronRight,
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import type { Credential, Project } from "@/data/portfolio";
-import portrait from "@/assets/portrait.png.asset.json";
 import { LINKS, timeline, projects, credentials, skills, notes } from "@/data/portfolio";
+
+const PORTRAIT_SRC = "/images/portrait.png";
 
 const TITLE = "Nirdip Sijapati — Civil Engineering Undergraduate, Nepal";
 const DESC =
@@ -197,7 +198,7 @@ function Index() {
         <div className="relative mx-auto flex flex-1 flex-col items-center justify-end px-6">
           <div style={{ transform: `translateY(${sy * 0.25}px) scale(${1 + sy * 0.0003})`, opacity: Math.max(0, 1 - sy / 700) }}>
             <img
-              src={portrait.url}
+              src={PORTRAIT_SRC}
               alt="Portrait of Nirdip Sijapati"
               className="rise w-[min(78vw,420px)] grayscale contrast-125 transition-[filter] duration-700 hover:grayscale-0 [mask-image:radial-gradient(circle_at_50%_42%,black_45%,transparent_72%)]"
             />
