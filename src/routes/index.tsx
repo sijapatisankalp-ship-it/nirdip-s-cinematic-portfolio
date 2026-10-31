@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import React, { useEffect, useState } from "react";
-import { ArrowUpRight, ArrowDown, Menu, X, Maximize2 } from "lucide-react";
+import { ArrowUpRight, ArrowDown, Menu, X, Maximize2, ChevronLeft, ChevronRight, Images } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import type { Credential, Project } from "@/data/portfolio";
@@ -74,7 +74,21 @@ function Index() {
   const [open, setOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("#top");
   const [selectedCertificate, setSelectedCertificate] = useState<Credential | null>(null);
-  const [selectedProject, setSelectedProject] = useState<{ project: Project; image: string } | null>(null);
+  const [selectedProject, setSelectedProject] = useState<{ project: Project; index: number } | null>(null);
+  const gallery = selectedProject ? (selectedProject.project.images ?? (selectedProject.project.image ? [selectedProject.project.image] : [])) : [];
+  const galleryImage = gallery[selectedProject?.index ?? 0];
+  const stepGallery = (dir: 1 | -1) => {
+    setSelectedProject((cur) => (cur && gallery.length > 1 ? { ...cur, index: (cur.index + dir + gallery.length) % gallery.length } : cur));
+  };
+  useEffect(() => {
+    if (!selectedProject) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight") stepGallery(1);
+      if (e.key === "ArrowLeft") stepGallery(-1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
   const [sy, setSy] = useState(0);
   const [progress, setProgress] = useState(0);
   useEffect(() => {
