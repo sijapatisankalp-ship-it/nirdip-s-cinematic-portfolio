@@ -11,3 +11,5 @@
 
 - Keep verified portfolio entries and certificate asset pointers in the shared portfolio data module; render original certificate images in an accessible full-image dialog so previews never substitute for the source.
 - Use shared typography classes for section names and supporting copy; this keeps readability and reduced-motion behavior consistent across portfolio sections.
+- Serve responsive root-relative WebP previews using the shared image-variants module, but load uploaded originals in full-image dialogs; this reduces page transfers without sacrificing source fidelity or independent hosting.
+- Update continuous scroll transforms through element refs rather than page state; this preserves motion without rerendering the entire portfolio on every frame.
