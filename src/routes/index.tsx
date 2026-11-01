@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ArrowDown, Menu, X, Maximize2, ChevronLeft, ChevronRight, Images } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import type { Credential, Project } from "@/data/portfolio";
 import { LINKS, timeline, projects, credentials, skills, notes } from "@/data/portfolio";
+import { originalImageProps, previewImageProps } from "@/data/image-variants";
 
 const PORTRAIT_SRC = "/images/portrait.png";
 
@@ -23,7 +24,10 @@ export const Route = createFileRoute("/")({
       { property: "og:url", content: "https://nirdipsijapati.com.np/" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://nirdipsijapati.com.np/" }],
+    links: [
+      { rel: "canonical", href: "https://nirdipsijapati.com.np/" },
+      { rel: "preload", as: "image", href: "/images/previews/portrait-350.webp", fetchPriority: "high" },
+    ],
   }),
   component: Index,
 });
@@ -84,24 +88,35 @@ function Index() {
   useEffect(() => {
     if (!selectedProject) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowRight") stepGallery(1);
-      if (e.key === "ArrowLeft") stepGallery(-1);
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      const direction = e.key === "ArrowRight" ? 1 : -1;
+      setSelectedProject((cur) => cur && gallery.length > 1 ? { ...cur, index: (cur.index + direction + gallery.length) % gallery.length } : cur);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  });
-  const [sy, setSy] = useState(0);
-  const [progress, setProgress] = useState(0);
+  }, [selectedProject?.project, gallery.length]);
+  const progressRef = useRef<HTMLDivElement>(null);
+  const portraitRef = useRef<HTMLDivElement>(null);
+  const firstNameRef = useRef<HTMLSpanElement>(null);
+  const lastNameRef = useRef<HTMLElement>(null);
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
     const onScroll = () => {
-      cancelAnimationFrame(raf);
+      if (raf) return;
       raf = requestAnimationFrame(() => {
+        raf = 0;
         const y = window.scrollY;
-        if (!reduce) setSy(Math.min(y, 900));
+        const sy = reduce ? 0 : Math.min(y, 900);
+        if (portraitRef.current) {
+          portraitRef.current.style.transform = `translateY(${sy * 0.25}px) scale(${1 + sy * 0.0003})`;
+          portraitRef.current.style.opacity = String(Math.max(0, 1 - sy / 700));
+        }
+        if (firstNameRef.current) firstNameRef.current.style.transform = `translateX(${-sy * 0.4}px)`;
+        if (lastNameRef.current) lastNameRef.current.style.transform = `translateX(${sy * 0.4}px)`;
         const max = document.documentElement.scrollHeight - window.innerHeight;
-        setProgress(max > 0 ? y / max : 0);
+        if (progressRef.current) progressRef.current.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
       });
     };
     onScroll();
@@ -133,7 +148,7 @@ function Index() {
   }, []);
   return (
     <div className="bg-background text-foreground">
-      <div className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-primary" style={{ transform: `scaleX(${progress})` }} />
+      <div ref={progressRef} className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-primary" style={{ transform: "scaleX(0)" }} />
       {/* NAV */}
       <header className="fixed inset-x-0 top-4 z-50 px-4">
         <nav className="mx-auto flex max-w-6xl items-center justify-between rounded-full border border-border bg-background/70 px-5 py-3 backdrop-blur-md">
@@ -196,9 +211,11 @@ function Index() {
         </div>
 
         <div className="relative mx-auto flex flex-1 flex-col items-center justify-end px-6">
-          <div style={{ transform: `translateY(${sy * 0.25}px) scale(${1 + sy * 0.0003})`, opacity: Math.max(0, 1 - sy / 700) }}>
+          <div ref={portraitRef}>
             <img
-              src={PORTRAIT_SRC}
+              {...previewImageProps(PORTRAIT_SRC, "(max-width: 540px) 78vw, 420px")}
+              fetchPriority="high"
+              loading="eager"
               alt="Portrait of Nirdip Sijapati"
               className="rise w-[min(78vw,420px)] grayscale contrast-125 transition-[filter] duration-700 hover:grayscale-0 [mask-image:radial-gradient(circle_at_50%_42%,black_45%,transparent_72%)]"
             />
@@ -208,10 +225,10 @@ function Index() {
             className="rise mt-2 whitespace-nowrap text-center font-serif text-6xl leading-[0.95] sm:text-8xl md:text-[8rem] lg:text-[10.5rem]"
             style={{ animationDelay: "0.2s" }}
           >
-            <span className="inline-block" style={{ transform: `translateX(${-sy * 0.4}px)` }}>
+            <span ref={firstNameRef} className="inline-block">
               <Letters text="Nirdip" />
             </span>{" "}
-            <em className="inline-block text-primary" style={{ transform: `translateX(${sy * 0.4}px)` }}>
+            <em ref={lastNameRef} className="inline-block text-primary">
               <Letters text="Sijapati" />
             </em>
           </h1>
@@ -274,7 +291,7 @@ function Index() {
               </p>
             </div>
             <figure className="overflow-hidden rounded-sm border border-border">
-              <img src={projects[1]?.image} alt="Survey camp team at ERC Dharan" loading="lazy" className="h-full w-full object-cover grayscale-[40%]" />
+              <img {...previewImageProps(projects[1]?.image, "(min-width: 768px) 460px, calc(100vw - 48px)")} alt="Survey camp team at ERC Dharan" loading="lazy" className="h-full w-full object-cover grayscale-[40%]" />
             </figure>
           </div>
           <dl className="mt-16 grid grid-cols-2 border-y border-border md:grid-cols-4">
@@ -350,7 +367,7 @@ function Index() {
                 {p.image ? (
                   <div className="flex flex-col gap-3 self-center">
                     <Button variant="ghost" onClick={() => setSelectedProject({ project: p, index: 0 })} aria-label={`Open ${p.title} image`} className="work-frame group/frame relative mx-auto h-auto w-fit max-w-full overflow-hidden rounded-sm border border-border bg-card p-3 transition duration-500 hover:-translate-y-1 hover:border-primary/60 hover:shadow-[0_20px_50px_-20px_var(--section-accent,var(--primary))]">
-                      <img src={p.image} alt={p.title} loading="lazy" className="mx-auto max-h-[20rem] max-w-full object-contain grayscale-[50%] transition duration-700 group-hover/frame:scale-[1.04] group-hover/frame:grayscale-0" />
+                      <img {...previewImageProps(p.image, "(min-width: 768px) 450px, calc(100vw - 74px)")} alt={p.title} loading="lazy" className="mx-auto h-auto max-h-[20rem] max-w-full object-contain grayscale-[50%] transition duration-700 group-hover/frame:scale-[1.04] group-hover/frame:grayscale-0" />
                       <span className="pointer-events-none absolute inset-3 rounded-sm border border-primary/0 transition duration-500 group-hover/frame:border-primary/40" />
                       <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-border bg-background/85 px-2.5 py-1 label text-muted-foreground opacity-0 transition duration-300 group-hover/frame:opacity-100">
                         <Maximize2 className="h-3 w-3" /> View full size
@@ -363,7 +380,7 @@ function Index() {
                       <div className="grid grid-cols-3 gap-3">
                         {p.images.map((img, i) => (
                           <Button key={img} variant="ghost" onClick={() => setSelectedProject({ project: p, index: i })} aria-label={`Open ${p.title} image ${i + 1}`} className="group/thumb relative h-auto overflow-hidden rounded-sm border border-border bg-card p-1.5 transition duration-300 hover:-translate-y-1 hover:border-primary hover:bg-secondary hover:shadow-[0_12px_30px_-14px_var(--section-accent,var(--primary))]">
-                            <img src={img} alt={`${p.title} — image ${i + 1}`} loading="lazy" className="h-20 w-full object-cover grayscale-[60%] transition duration-500 group-hover/thumb:scale-110 group-hover/thumb:grayscale-0" />
+                            <img {...previewImageProps(img, "(min-width: 768px) 140px, 30vw")} alt={`${p.title} — image ${i + 1}`} loading="lazy" className="h-20 w-full object-cover grayscale-[60%] transition duration-500 group-hover/thumb:scale-110 group-hover/thumb:grayscale-0" />
                             <span className="absolute bottom-2 right-2 rounded-sm bg-background/85 px-1.5 py-0.5 label text-[0.6rem] text-muted-foreground opacity-0 transition duration-300 group-hover/thumb:opacity-100">{String(i + 1).padStart(2, "0")}</span>
                           </Button>
                         ))}
@@ -399,7 +416,7 @@ function Index() {
                 <article key={c.title} data-reveal className="group min-w-0 border-b border-border pb-8">
                   {c.image && (
                     <Button variant="ghost" onClick={() => setSelectedCertificate(c)} aria-label={`Open ${c.title} certificate`} className="relative mb-6 h-auto w-full overflow-hidden rounded-sm border border-border bg-card p-3 hover:bg-secondary">
-                      <img src={c.image} alt={`${c.title} certificate awarded to Nirdip Sijapati`} loading="lazy" className="certificate-preview transition-transform duration-500 group-hover:scale-[1.02]" />
+                      <img {...previewImageProps(c.image, "(min-width: 768px) 530px, calc(100vw - 74px)")} alt={`${c.title} certificate awarded to Nirdip Sijapati`} loading="lazy" className="certificate-preview transition-transform duration-500 group-hover:scale-[1.02]" />
                       <span className="absolute bottom-4 right-4 bg-background p-2 text-primary"><Maximize2 /></span>
                     </Button>
                   )}
@@ -475,7 +492,7 @@ function Index() {
         <DialogContent className="z-[70] max-h-[92dvh] w-[calc(100%-2rem)] max-w-5xl overflow-y-auto rounded-sm p-4 sm:p-6">
           <DialogTitle className="pr-8 text-xl leading-snug">{selectedCertificate?.title}</DialogTitle>
           <DialogDescription>{selectedCertificate?.issuer}{selectedCertificate?.date && ` · ${selectedCertificate.date}`}</DialogDescription>
-          {selectedCertificate?.image && <img src={selectedCertificate.image} alt={`${selectedCertificate.title} full certificate`} className="max-h-[70dvh] w-full object-contain" />}
+          {selectedCertificate?.image && <img {...originalImageProps(selectedCertificate.image)} alt={`${selectedCertificate.title} full certificate`} className="max-h-[70dvh] w-full object-contain" />}
         </DialogContent>
       </Dialog>
       <Dialog open={selectedProject !== null} onOpenChange={(isOpen) => { if (!isOpen) setSelectedProject(null); }}>
@@ -492,7 +509,7 @@ function Index() {
             )}
           </div>
           <div className="relative">
-            {galleryImage && <img key={galleryImage} src={galleryImage} alt={`${selectedProject?.project.title} full image`} className="rise max-h-[62dvh] w-full object-contain" />}
+            {galleryImage && <img key={galleryImage} {...originalImageProps(galleryImage)} alt={`${selectedProject?.project.title} full image`} className="rise max-h-[62dvh] w-full object-contain" />}
             {gallery.length > 1 && (
               <>
                 <Button variant="outline" size="icon" onClick={() => stepGallery(-1)} aria-label="Previous image" className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-background/85 transition hover:scale-110 hover:border-primary hover:text-primary">
@@ -508,7 +525,7 @@ function Index() {
             <div className="flex justify-center gap-2">
               {gallery.map((img, i) => (
                 <button key={img} onClick={() => setSelectedProject((cur) => (cur ? { ...cur, index: i } : cur))} aria-label={`Show image ${i + 1}`} className={`overflow-hidden rounded-sm border p-0.5 transition duration-300 hover:-translate-y-0.5 ${i === selectedProject?.index ? "border-primary" : "border-border opacity-60 hover:opacity-100"}`}>
-                  <img src={img} alt="" className="h-12 w-16 object-cover" />
+                  <img {...previewImageProps(img, "64px")} alt="" loading="lazy" className="h-12 w-16 object-cover" />
                 </button>
               ))}
             </div>
