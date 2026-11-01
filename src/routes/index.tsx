@@ -8,6 +8,8 @@ import { LINKS, timeline, projects, credentials, skills, notes } from "@/data/po
 import { originalImageProps, previewImageProps } from "@/data/image-variants";
 
 const PORTRAIT_SRC = "/images/portrait.png";
+const PORTRAIT_SIZES = "(max-width: 540px) 78vw, 420px";
+const portraitPreview = previewImageProps(PORTRAIT_SRC, PORTRAIT_SIZES);
 
 const TITLE = "Nirdip Sijapati — Civil Engineering Undergraduate, Nepal";
 const DESC =
@@ -26,7 +28,7 @@ export const Route = createFileRoute("/")({
     ],
     links: [
       { rel: "canonical", href: "https://nirdipsijapati.com.np/" },
-      { rel: "preload", as: "image", href: "/images/previews/portrait-350.webp", fetchPriority: "high" },
+      { rel: "preload", as: "image", href: portraitPreview.src, imageSrcSet: portraitPreview.srcSet, imageSizes: PORTRAIT_SIZES, fetchPriority: "high" },
     ],
   }),
   component: Index,
@@ -227,7 +229,7 @@ function Index() {
         <div className="relative mx-auto flex flex-1 flex-col items-center justify-end px-6">
           <div ref={portraitRef}>
             <img
-              {...previewImageProps(PORTRAIT_SRC, "(max-width: 540px) 78vw, 420px")}
+              {...portraitPreview}
               fetchPriority="high"
               loading="eager"
               alt="Portrait of Nirdip Sijapati"
