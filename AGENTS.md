@@ -13,3 +13,5 @@
 - Use shared typography classes for section names and supporting copy; this keeps readability and reduced-motion behavior consistent across portfolio sections.
 - Serve responsive root-relative WebP previews using the shared image-variants module, but load uploaded originals in full-image dialogs; this reduces page transfers without sacrificing source fidelity or independent hosting.
 - Update continuous scroll transforms through element refs rather than page state; this preserves motion without rerendering the entire portfolio on every frame.
+- Cache the scroll range on page-size changes and read geometry before frame writes; this avoids forced layout during scrolling.
+- Bundle Latin font files locally with swap display and preload the first-screen serif faces; this removes third-party font request chains while retaining typography.

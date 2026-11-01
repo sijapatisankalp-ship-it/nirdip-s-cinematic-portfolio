@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Remove external font requests and per-scroll layout reads; verify scrolling and original-image galleries
 - [x] Optimize image delivery, portrait loading, fonts, and scrolling; verified galleries, original certificates, and phone layout
 - [x] Scroll reveal, parallax hero, marquee, hover letters
 - [x] Correct section-name hierarchy, supporting-text readability and interactive text effects
