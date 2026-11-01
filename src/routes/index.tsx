@@ -8,6 +8,8 @@ import { LINKS, timeline, projects, credentials, skills, notes } from "@/data/po
 import { originalImageProps, previewImageProps } from "@/data/image-variants";
 
 const PORTRAIT_SRC = "/images/portrait.png";
+const PORTRAIT_SIZES = "(max-width: 540px) 78vw, 420px";
+const portraitPreview = previewImageProps(PORTRAIT_SRC, PORTRAIT_SIZES);
 
 const TITLE = "Nirdip Sijapati — Civil Engineering Undergraduate, Nepal";
 const DESC =
@@ -26,7 +28,7 @@ export const Route = createFileRoute("/")({
     ],
     links: [
       { rel: "canonical", href: "https://nirdipsijapati.com.np/" },
-      { rel: "preload", as: "image", href: "/images/previews/portrait-350.webp", fetchPriority: "high" },
+      { rel: "preload", as: "image", href: portraitPreview.src, imageSrcSet: portraitPreview.srcSet, imageSizes: PORTRAIT_SIZES, fetchPriority: "high" },
     ],
   }),
   component: Index,
@@ -103,23 +105,35 @@ function Index() {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
+    let maxScroll = 0;
+    let previousHeroOffset = -1;
     const onScroll = () => {
       if (raf) return;
       raf = requestAnimationFrame(() => {
         raf = 0;
         const y = window.scrollY;
         const sy = reduce ? 0 : Math.min(y, 900);
-        if (portraitRef.current) {
-          portraitRef.current.style.transform = `translateY(${sy * 0.25}px) scale(${1 + sy * 0.0003})`;
-          portraitRef.current.style.opacity = String(Math.max(0, 1 - sy / 700));
+        if (sy !== previousHeroOffset) {
+          previousHeroOffset = sy;
+          if (portraitRef.current) {
+            portraitRef.current.style.transform = `translateY(${sy * 0.25}px) scale(${1 + sy * 0.0003})`;
+            portraitRef.current.style.opacity = String(Math.max(0, 1 - sy / 700));
+          }
+          if (firstNameRef.current) firstNameRef.current.style.transform = `translateX(${-sy * 0.4}px)`;
+          if (lastNameRef.current) lastNameRef.current.style.transform = `translateX(${sy * 0.4}px)`;
         }
-        if (firstNameRef.current) firstNameRef.current.style.transform = `translateX(${-sy * 0.4}px)`;
-        if (lastNameRef.current) lastNameRef.current.style.transform = `translateX(${sy * 0.4}px)`;
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        if (progressRef.current) progressRef.current.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+        if (progressRef.current) progressRef.current.style.transform = `scaleX(${maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0})`;
       });
     };
-    onScroll();
+    // Read geometry only when the page changes size, before frame style writes.
+    const updateScrollRange = () => {
+      maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      onScroll();
+    };
+    const sizeObserver = new ResizeObserver(updateScrollRange);
+    sizeObserver.observe(document.body);
+    updateScrollRange();
+    window.addEventListener("resize", updateScrollRange, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     const io = new IntersectionObserver(
       (es) => es.forEach((e) => {
@@ -141,6 +155,8 @@ function Index() {
     document.querySelectorAll("section[id]").forEach((section) => sectionObserver.observe(section));
     return () => {
       cancelAnimationFrame(raf);
+      sizeObserver.disconnect();
+      window.removeEventListener("resize", updateScrollRange);
       sectionObserver.disconnect();
       window.removeEventListener("scroll", onScroll);
       io.disconnect();
@@ -213,7 +229,7 @@ function Index() {
         <div className="relative mx-auto flex flex-1 flex-col items-center justify-end px-6">
           <div ref={portraitRef}>
             <img
-              {...previewImageProps(PORTRAIT_SRC, "(max-width: 540px) 78vw, 420px")}
+              {...portraitPreview}
               fetchPriority="high"
               loading="eager"
               alt="Portrait of Nirdip Sijapati"
