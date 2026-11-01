@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Optimize image delivery, portrait loading, fonts, and scrolling; verify galleries and certificates
 - [x] Scroll reveal, parallax hero, marquee, hover letters
 - [x] Correct section-name hierarchy, supporting-text readability and interactive text effects
 - [x] Add seven uploaded certificates with full-photo viewing
