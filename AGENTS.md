@@ -15,3 +15,6 @@
 - Update continuous scroll transforms through element refs rather than page state; this preserves motion without rerendering the entire portfolio on every frame.
 - Cache the scroll range on page-size changes and read geometry before frame writes; this avoids forced layout during scrolling.
 - Bundle Latin font files locally with swap display and preload the first-screen serif faces; this removes third-party font request chains while retaining typography.
+- Keep homepage search identity and verified structured data in the shared SEO module, and page-specific tags only in leaf heads; this prevents duplicated canonicals and inconsistent search profiles.
+- Generate sitemap URLs from explicit required route sitemap decisions, excluding non-pages and avoiding fallback lastmod dates; this keeps discovery aligned with public routes without misleading timestamps.
+- Derive all browser and home-screen icons from the same NS monogram source in public assets; this keeps independent hosting and brand references consistent.
