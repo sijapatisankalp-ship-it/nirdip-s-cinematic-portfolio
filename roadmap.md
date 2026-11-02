@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Apply approved search metadata, NS icons, structured data and crawlable sitemap; verify without redesigning
 - [x] Remove external font requests and per-scroll layout reads; align portrait preload; verified scrolling and original-image galleries
 - [x] Optimize image delivery, portrait loading, fonts, and scrolling; verified galleries, original certificates, and phone layout
 - [x] Scroll reveal, parallax hero, marquee, hover letters
