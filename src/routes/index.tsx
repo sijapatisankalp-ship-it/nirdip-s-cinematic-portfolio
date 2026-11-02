@@ -6,30 +6,39 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import type { Credential, Project } from "@/data/portfolio";
 import { LINKS, timeline, projects, credentials, skills, notes } from "@/data/portfolio";
 import { originalImageProps, previewImageProps } from "@/data/image-variants";
+import { SITE_URL, SEO_TITLE, SEO_DESCRIPTION, SHARE_IMAGE, portfolioStructuredData } from "@/lib/portfolio-seo";
 
 const PORTRAIT_SRC = "/images/portrait.png";
 const PORTRAIT_SIZES = "(max-width: 540px) 78vw, 420px";
 const portraitPreview = previewImageProps(PORTRAIT_SRC, PORTRAIT_SIZES);
 
-const TITLE = "Nirdip Sijapati — Civil Engineering Undergraduate, Nepal";
-const DESC =
-  "Portfolio of Nirdip Sijapati, civil engineering undergraduate at IOE Purwanchal Campus, Dharan — surveying, design and engineering computation.";
-
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: TITLE },
-      { name: "description", content: DESC },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESC },
+      { title: SEO_TITLE },
+      { name: "description", content: SEO_DESCRIPTION },
+      { name: "keywords", content: "Nirdip Sijapati, Civil Engineering Student Nepal, Civil Engineering Portfolio, Engineering Projects, Technology and Innovation, Personal Portfolio Nepal, IOE Purwanchal Campus" },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
+      { property: "og:title", content: SEO_TITLE },
+      { property: "og:description", content: SEO_DESCRIPTION },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://nirdipsijapati.com.np/" },
+      { property: "og:url", content: SITE_URL },
+      { property: "og:image", content: SHARE_IMAGE },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Portrait of Nirdip Sijapati" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: SEO_TITLE },
+      { name: "twitter:description", content: SEO_DESCRIPTION },
+      { name: "twitter:image", content: SHARE_IMAGE },
+      { name: "twitter:image:alt", content: "Portrait of Nirdip Sijapati" },
     ],
     links: [
-      { rel: "canonical", href: "https://nirdipsijapati.com.np/" },
+      { rel: "canonical", href: SITE_URL },
       { rel: "preload", as: "image", href: portraitPreview.src, imageSrcSet: portraitPreview.srcSet, imageSizes: PORTRAIT_SIZES, fetchPriority: "high" },
     ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(portfolioStructuredData) }],
   }),
   component: Index,
 });
