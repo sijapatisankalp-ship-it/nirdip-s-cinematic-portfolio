@@ -1,14 +1,13 @@
 # Nirdip’s Cinematic Portfolio
 
-i want the similar theme portfolio site for me i have given my photo and recent project and you should feature imp things with the certificates posted on linkdin:https://www.linkedin.com/in/nirdip-sijapati-043a15391/ NIRDIP SIJAPATI — CINEMATIC PERSONAL PORTFOLIO
+n:https://www.linkedin.com/in/nirdip-sijapati-043a15391/ NIRDIP SIJAPATI — CINEMATIC PERSONAL PORTFOLIO
 
 the screen recoridnf is a reference theme for my portdolio
 
 This project was built with [Lovable](https://lovable.dev).
 
-## Build with Lovable
+## Build 
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/9a2ca4cf-2a64-46d7-af92-940afc9a5f58).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
 - **Stay in sync**: every change made in Lovable is committed straight to this repository.
