@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ArrowDown, Menu, X, Maximize2, ChevronLeft, ChevronRight, Images } from "lucide-react";
+import { ArrowUpRight, ArrowDown, Menu, X, Maximize2, ChevronLeft, ChevronRight, Images, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import type { Credential, Project } from "@/data/portfolio";
@@ -388,6 +388,16 @@ function Index() {
                     </ul>
                   )}
                   <p className="mt-6 inline-block rounded-full border border-border px-3 py-1 label text-primary">{p.status}</p>
+                  {p.documents?.map((document) => (
+                    <div key={document.url} className="mt-6 space-y-2">
+                      <Button asChild variant="outline" className="h-auto max-w-full whitespace-normal py-3 text-left hover:border-primary hover:text-primary">
+                        <a href={document.url} target="_blank" rel="noopener noreferrer" aria-label={`View ${document.title} (PDF, opens in a new tab)`}>
+                          <FileText aria-hidden="true" /> View presentation <ArrowUpRight aria-hidden="true" />
+                        </a>
+                      </Button>
+                      <p className="text-sm text-muted-foreground">{document.format}</p>
+                    </div>
+                  ))}
                 </div>
                 {p.image ? (
                   <div className="flex flex-col gap-3 self-center">

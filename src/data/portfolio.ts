@@ -1,4 +1,5 @@
 // Edit this file to update the portfolio. Only add verified facts.
+import { surveyPresentation, surveySlideImages } from "./survey-presentation";
 // Images live in public/images/ and are referenced with root-relative paths
 // so they work on any host (Lovable, GitHub Pages, custom domains).
 
@@ -40,6 +41,7 @@ export type Project = {
   summary: string;
   image?: string;
   images?: string[];
+  documents?: { title: string; url: string; format: string }[];
   details: string[];
 };
 export const projects: Project[] = [
@@ -56,10 +58,12 @@ export const projects: Project[] = [
     no: "02",
     title: "ERC Survey Camp",
     category: "Fieldwork / Survey Documentation",
-    status: "Completed",
-    summary: "Survey camp at Eastern Regional Campus, Dharan — field data collection, team collaboration and a topographic map of the campus.",
+    status: "Completed — presentation available",
+    summary: "Group E1 survey camp at IOE, Purwanchal Campus, Dharan — campus topographic mapping, Shardu Khola bridge site survey and road alignment studies.",
     image: img("survey-camp.png"),
-    details: ["Field data collection", "Team collaboration", "Topographic map of ERC Dharan"],
+    images: [img("survey-camp.png"), ...surveySlideImages],
+    documents: [surveyPresentation],
+    details: ["Group E1 · CD Section", "Camp dates: 2083/01/22–2083/01/31 (BS)", "Traverse computation, levelling and contour mapping", "Campus and bridge topographic maps", "58-slide presentation to the Department of Civil Engineering, ERC"],
   },
   {
     no: "03",

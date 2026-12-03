@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Add survey camp presentation link and lightweight slide gallery; verified PDF bytes, slide navigation, desktop/mobile layout and four SEO regression tests
+- [ ] Add survey camp report — blocked: awaiting the user's report file
 - [x] Apply approved search metadata, NS icons, structured data and crawlable sitemap; verified server-rendered tags, all public URLs, five tests, galleries and phone width without redesigning
 - [x] Remove external font requests and per-scroll layout reads; align portrait preload; verified scrolling and original-image galleries
 - [x] Optimize image delivery, portrait loading, fonts, and scrolling; verified galleries, original certificates, and phone layout
