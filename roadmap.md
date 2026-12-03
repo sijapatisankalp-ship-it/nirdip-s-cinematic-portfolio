@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Feature uploaded Survey Camp presentation cover as an image highlight with direct PDF access
 - [x] Add survey camp presentation link and lightweight slide gallery; verified PDF bytes, slide navigation, desktop/mobile layout and four SEO regression tests
 - [ ] Add survey camp report — blocked: awaiting the user's report file
 - [x] Apply approved search metadata, NS icons, structured data and crawlable sitemap; verified server-rendered tags, all public URLs, five tests, galleries and phone width without redesigning

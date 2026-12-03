@@ -41,7 +41,7 @@ export type Project = {
   summary: string;
   image?: string;
   images?: string[];
-  documents?: { title: string; url: string; format: string }[];
+  documents?: { title: string; url: string; format: string; cover?: string }[];
   details: string[];
 };
 export const projects: Project[] = [

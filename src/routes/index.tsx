@@ -388,16 +388,6 @@ function Index() {
                     </ul>
                   )}
                   <p className="mt-6 inline-block rounded-full border border-border px-3 py-1 label text-primary">{p.status}</p>
-                  {p.documents?.map((document) => (
-                    <div key={document.url} className="mt-6 space-y-2">
-                      <Button asChild variant="outline" className="h-auto max-w-full whitespace-normal py-3 text-left hover:border-primary hover:text-primary">
-                        <a href={document.url} target="_blank" rel="noopener noreferrer" aria-label={`View ${document.title} (PDF, opens in a new tab)`}>
-                          <FileText aria-hidden="true" /> View presentation <ArrowUpRight aria-hidden="true" />
-                        </a>
-                      </Button>
-                      <p className="text-sm text-muted-foreground">{document.format}</p>
-                    </div>
-                  ))}
                 </div>
                 {p.image ? (
                   <div className="flex flex-col gap-3 self-center">
@@ -421,6 +411,22 @@ function Index() {
                         ))}
                       </div>
                     )}
+                    {p.documents?.map((document) => (
+                      <Button key={document.url} asChild variant="ghost" className="group/presentation mt-5 block h-auto w-full overflow-hidden rounded-sm border border-border bg-card p-0 text-left whitespace-normal transition duration-300 hover:-translate-y-1 hover:border-primary focus-visible:border-primary motion-reduce:transform-none">
+                        <a href={document.url} target="_blank" rel="noopener noreferrer" aria-label={`View ${document.title} (PDF, opens in a new tab)`}>
+                          {document.cover && <img {...previewImageProps(document.cover, "(min-width: 768px) 450px, calc(100vw - 48px)")} alt="Survey Camp Presentation — cover" loading="lazy" className="aspect-[1672/941] w-full object-contain transition-transform duration-500 group-hover/presentation:scale-[1.02] motion-reduce:transform-none" />}
+                          <span className="flex items-center justify-between gap-4 border-t border-border px-4 py-4">
+                            <span className="min-w-0">
+                              <span className="label block text-primary">Presentation highlight</span>
+                              <span className="mt-2 block font-serif text-2xl text-foreground">{document.title}</span>
+                              <span className="mt-2 block text-sm text-muted-foreground">{document.format}</span>
+                              <span className="mt-3 flex items-center gap-2 text-base text-primary"><FileText className="size-4" aria-hidden="true" /> View presentation</span>
+                            </span>
+                            <ArrowUpRight aria-hidden="true" className="size-6 shrink-0 text-primary transition-transform group-hover/presentation:-translate-y-1 group-hover/presentation:translate-x-1 motion-reduce:transform-none" />
+                          </span>
+                        </a>
+                      </Button>
+                    ))}
                   </div>
                 ) : (
                   <div className="flex min-h-[18rem] items-center justify-center self-center rounded-sm border border-dashed border-border label text-muted-foreground">
