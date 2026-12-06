@@ -1,7 +1,9 @@
 // Generated local previews; full-image viewers retain the uploaded originals.
 import { surveySlideVariants } from "./survey-presentation";
+import { guideCoverVariants } from "./portfolio";
 const imageVariants: Record<string, { width: number; height: number; variants: { src: string; width: number }[] }> = {
   ...surveySlideVariants,
+  ...guideCoverVariants,
   "/images/abrams-law-plot.png": {
     "width": 957,
     "height": 615,

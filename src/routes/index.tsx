@@ -473,7 +473,7 @@ function Index() {
         </section>
 
         {/* SKILLS */}
-        <section className="border-t border-border py-28">
+        <section id="notes" className="scroll-mt-24 border-t border-border py-28">
           <SectionHead idx="06" label="Skills" title="Tools I explore. Problems I want to solve." />
           <div className="grid gap-12 md:grid-cols-3">
             {skills.map((g) => (
@@ -500,10 +500,30 @@ function Index() {
           ) : (
             <div className="grid gap-8 md:grid-cols-3">
               {notes.map((n) => (
-                <article key={n.title}>
-                  <p className="label text-muted-foreground">{n.category} · {n.date}</p>
-                  <h3 className="mt-2 font-serif text-2xl">{n.title}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground">{n.intro}</p>
+                <article key={n.title} data-reveal className="min-w-0 md:col-span-2">
+                  {n.url && n.cover ? (
+                    <Button asChild variant="ghost" className="group/guide block h-auto w-full overflow-hidden rounded-sm border border-border bg-card p-0 text-left whitespace-normal transition duration-300 hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
+                      <a href={n.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${n.title} in Notion (opens in a new tab)`}>
+                        <img {...previewImageProps(n.cover, "(min-width: 768px) 760px, calc(100vw - 48px)")} alt="IOE 1st Semester Guide cover with engineering books and drafting tools" loading="lazy" className="aspect-video w-full object-contain transition-transform duration-500 group-hover/guide:scale-[1.02] motion-reduce:transform-none" />
+                        <span className="flex items-center justify-between gap-4 border-t border-border p-5 md:p-6">
+                          <span className="min-w-0">
+                            <span className="label block text-primary">{n.category}{n.date && ` · ${n.date}`}</span>
+                            <span className="mt-3 block break-words font-serif text-3xl md:text-4xl">{n.title}</span>
+                            <span className="portfolio-copy mt-3 block text-muted-foreground">{n.intro}</span>
+                            <span className="mt-5 flex items-center gap-2 text-base text-primary"><FileText className="size-4 shrink-0" aria-hidden="true" /> Open guide in Notion</span>
+                            {n.access && <span className="mt-2 block text-sm text-muted-foreground">{n.access}</span>}
+                          </span>
+                          <ArrowUpRight aria-hidden="true" className="size-6 shrink-0 text-primary transition-transform group-hover/guide:-translate-y-1 group-hover/guide:translate-x-1 motion-reduce:transform-none" />
+                        </span>
+                      </a>
+                    </Button>
+                  ) : (
+                    <>
+                      <p className="label text-muted-foreground">{n.category}{n.date && ` · ${n.date}`}</p>
+                      <h3 className="mt-2 font-serif text-2xl">{n.title}</h3>
+                      <p className="portfolio-copy mt-2 text-muted-foreground">{n.intro}</p>
+                    </>
+                  )}
                 </article>
               ))}
             </div>

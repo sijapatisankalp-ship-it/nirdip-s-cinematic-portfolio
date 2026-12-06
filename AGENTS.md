@@ -19,3 +19,4 @@
 - Generate sitemap URLs from explicit required route sitemap decisions, excluding non-pages and avoiding fallback lastmod dates; this keeps discovery aligned with public routes without misleading timestamps.
 - Derive all browser and home-screen icons from the same NS monogram source in public assets; this keeps independent hosting and brand references consistent.
 - Keep survey document pointers, highlight covers and responsive slide variants together in shared data; resolve their CDN URLs against the verified asset-serving host so independent Cloudflare deployments do not request missing local asset endpoints.
+- Keep external study-guide links, access labels and cover variants in shared portfolio data; this lets Field Notes render lightweight highlights without fetching private Notion content.

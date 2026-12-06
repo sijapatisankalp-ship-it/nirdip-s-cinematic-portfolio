@@ -1,5 +1,9 @@
 // Edit this file to update the portfolio. Only add verified facts.
 import { surveyPresentation, surveySlideImages } from "./survey-presentation";
+import guideCover from "@/assets/ioe-guide-1672.webp.asset.json";
+import guide320 from "@/assets/ioe-guide-320.webp.asset.json";
+import guide640 from "@/assets/ioe-guide-640.webp.asset.json";
+import guide960 from "@/assets/ioe-guide-960.webp.asset.json";
 // Images live in public/images/ and are referenced with root-relative paths
 // so they work on any host (Lovable, GitHub Pages, custom domains).
 
@@ -132,5 +136,20 @@ export const skills = [
   { group: "Design & Collaboration", items: [["Technical communication", "Practicing"], ["Concept development", "Project experience"], ["Engineering documentation", "Project experience"], ["Collaborative project work", "Project experience"]] },
 ] as const;
 
-export type Note = { title: string; date: string; category: string; intro: string };
-export const notes: Note[] = [];
+const guideAssetURL = (asset: { url: string }) => new URL(asset.url, "https://nirdip-cinematic-portfolio.lovable.app").href;
+export const guideCoverVariants = {
+  [guideAssetURL(guideCover)]: {
+    width: 1672,
+    height: 940,
+    variants: [guide320, guide640, guide960].map((asset, index) => ({ src: guideAssetURL(asset), width: [320, 640, 960][index] ?? 960 })),
+  },
+};
+export type Note = { title: string; date?: string; category: string; intro: string; url?: string; cover?: string; access?: string };
+export const notes: Note[] = [{
+  title: "IOE 1st Semester Guide",
+  category: "Study Guide · Notion",
+  intro: "A first-semester study guide shared on Notion.",
+  url: "https://app.notion.com/p/IOE-1st-semester-guide-1-42e50b837419802aad86f6cb09110081",
+  cover: guideAssetURL(guideCover),
+  access: "Notion sign-in required",
+}];

@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Add Notion semester-guide highlight with a cinematic cover and responsive images
+- [ ] Make Notion guide publicly readable — blocked: supplied link requires sign-in; awaiting published public link
 - [x] Feature uploaded Survey Camp presentation cover as an image highlight with direct PDF access
 - [x] Add survey camp presentation link and lightweight slide gallery; verified PDF bytes, slide navigation, desktop/mobile layout and four SEO regression tests
 - [ ] Add survey camp report — blocked: awaiting the user's report file
