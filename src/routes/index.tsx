@@ -6,7 +6,7 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import type { Credential, Project } from "@/data/portfolio";
 import { LINKS, timeline, projects, credentials, skills, notes } from "@/data/portfolio";
 import { originalImageProps, previewImageProps } from "@/data/image-variants";
-import { SITE_URL, SEO_TITLE, SEO_DESCRIPTION, SHARE_IMAGE, portfolioStructuredData } from "@/lib/portfolio-seo";
+import { SITE_URL, SEO_TITLE, SEO_DESCRIPTION, SEO_KEYWORDS, SHARE_IMAGE, portfolioStructuredData } from "@/lib/portfolio-seo";
 
 const PORTRAIT_SRC = "/images/portrait.png";
 const PORTRAIT_SIZES = "(max-width: 540px) 78vw, 420px";
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: SEO_TITLE },
       { name: "description", content: SEO_DESCRIPTION },
-      { name: "keywords", content: "Nirdip Sijapati, Civil Engineering Student Nepal, Civil Engineering Portfolio, Engineering Projects, Technology and Innovation, Personal Portfolio Nepal, IOE Purwanchal Campus" },
+      { name: "keywords", content: SEO_KEYWORDS },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
       { property: "og:title", content: SEO_TITLE },
       { property: "og:description", content: SEO_DESCRIPTION },

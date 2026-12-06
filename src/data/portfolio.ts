@@ -148,7 +148,7 @@ export type Note = { title: string; date?: string; category: string; intro: stri
 export const notes: Note[] = [{
   title: "IOE 1st Semester Guide",
   category: "Study Guide · Notion",
-  intro: "A first-semester study guide shared on Notion.",
+  intro: "IOE first semester guide for civil engineering students, shared on Notion by Nirdip Sijapati.",
   url: "https://app.notion.com/p/IOE-1st-semester-guide-1-42e50b837419802aad86f6cb09110081",
   cover: guideAssetURL(guideCover),
   access: "Notion sign-in required",

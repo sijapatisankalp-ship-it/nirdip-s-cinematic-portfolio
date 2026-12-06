@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Add IOE semester-guide search keywords and factual visible description while preserving homepage identity; verified browser tags, cover and five existing tests
 - [x] Add Notion semester-guide highlight with a cinematic cover and responsive images
 - [ ] Make Notion guide publicly readable — blocked: supplied link requires sign-in; awaiting published public link
 - [x] Feature uploaded Survey Camp presentation cover as an image highlight with direct PDF access

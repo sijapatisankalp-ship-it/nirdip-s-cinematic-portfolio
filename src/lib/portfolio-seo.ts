@@ -3,6 +3,19 @@ import { LINKS, skills } from "@/data/portfolio";
 export const SITE_URL = "https://www.nirdipsijapati.com.np/";
 export const SEO_TITLE = "Nirdip Sijapati — Civil Engineering & Technology Portfolio";
 export const SEO_DESCRIPTION = "Official portfolio of Nirdip Sijapati, a civil engineering student and technology enthusiast from Nepal. Explore engineering projects, technical skills, certifications, and innovative work connecting civil engineering with modern technology.";
+export const SEO_KEYWORDS = [
+  "Nirdip Sijapati",
+  "Civil Engineering Student Nepal",
+  "Civil Engineering Portfolio",
+  "Engineering Projects",
+  "Technology and Innovation",
+  "Personal Portfolio Nepal",
+  "IOE Purwanchal Campus",
+  "IOE 1st Semester Guide",
+  "IOE First Semester Guide",
+  "IOE First Sem Civil Engineering",
+  "IOE Engineering Notes",
+].join(", ");
 export const SHARE_IMAGE = `${SITE_URL}images/nirdip-portrait-share.jpg`;
 
 export const portfolioStructuredData = {
