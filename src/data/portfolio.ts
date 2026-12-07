@@ -144,12 +144,21 @@ export const guideCoverVariants = {
     variants: [guide320, guide640, guide960].map((asset, index) => ({ src: guideAssetURL(asset), width: [320, 640, 960][index] ?? 960 })),
   },
 };
-export type Note = { title: string; date?: string; category: string; intro: string; url?: string; cover?: string; access?: string };
+export const semesterGuide = {
+  path: "/ioe-1st-semester-guide" as const,
+  title: "IOE 1st Semester Guide",
+  notionURL: "https://giant-salto-8d5.notion.site/IOE-1st-semester-guide-1-42e50b837419802aad86f6cb09110081",
+  cover: guideAssetURL(guideCover),
+  shareImage: guideAssetURL(guide960),
+  subjects: ["Mechanics", "C Programming", "Mathematics", "Civil Engineering Materials", "Chemistry", "Geology", "Basic Electrical"],
+  resourceTypes: ["YouTube lectures", "Reference books", "Notes", "Learning materials"],
+};
+export type Note = { title: string; date?: string; category: string; intro: string; url?: string; internalPath?: typeof semesterGuide.path; cover?: string; access?: string };
 export const notes: Note[] = [{
   title: "IOE 1st Semester Guide",
   category: "Study Guide · Notion",
   intro: "IOE first semester guide for civil engineering students, shared on Notion by Nirdip Sijapati.",
-  url: "https://app.notion.com/p/IOE-1st-semester-guide-1-42e50b837419802aad86f6cb09110081",
+  url: semesterGuide.notionURL,
+  internalPath: semesterGuide.path,
   cover: guideAssetURL(guideCover),
-  access: "Notion sign-in required",
 }];

@@ -1,7 +1,8 @@
 # Roadmap
+- [x] Add dedicated IOE first-semester guide page, homepage link, page-specific search metadata and sitemap inclusion; verified public Notion access, original homepage identity and desktop/mobile navigation
 - [x] Add IOE semester-guide search keywords and factual visible description while preserving homepage identity; verified browser tags, cover and five existing tests
 - [x] Add Notion semester-guide highlight with a cinematic cover and responsive images
-- [ ] Make Notion guide publicly readable — blocked: supplied link requires sign-in; awaiting published public link
+- [x] Verify publicly readable Notion guide using the newly supplied notion.site link — seven subjects and source links load without sign-in
 - [x] Feature uploaded Survey Camp presentation cover as an image highlight with direct PDF access
 - [x] Add survey camp presentation link and lightweight slide gallery; verified PDF bytes, slide navigation, desktop/mobile layout and four SEO regression tests
 - [ ] Add survey camp report — blocked: awaiting the user's report file

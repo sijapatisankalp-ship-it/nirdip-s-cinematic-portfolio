@@ -1,9 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import React, { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ArrowDown, Menu, X, Maximize2, ChevronLeft, ChevronRight, Images, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import type { Credential, Project } from "@/data/portfolio";
+import type { Credential, Project, Note } from "@/data/portfolio";
 import { LINKS, timeline, projects, credentials, skills, notes } from "@/data/portfolio";
 import { originalImageProps, previewImageProps } from "@/data/image-variants";
 import { SITE_URL, SEO_TITLE, SEO_DESCRIPTION, SEO_KEYWORDS, SHARE_IMAGE, portfolioStructuredData } from "@/lib/portfolio-seo";
@@ -61,6 +61,11 @@ function Letters({ text }: { text: string }) {
       ))}
     </span>
   );
+}
+
+function NoteImageLink({ note, children, ...props }: { note: Note; children: React.ReactNode; className?: string }) {
+  if (note.internalPath) return <Link to={note.internalPath} {...props} aria-label={`Open ${note.title}`}>{children}</Link>;
+  return <a href={note.url} target="_blank" rel="noopener noreferrer" {...props} aria-label={`Open ${note.title} in Notion (opens in a new tab)`}>{children}</a>;
 }
 
 function SectionHead({ idx, label, title }: { idx: string; label: string; title: string }) {
@@ -503,19 +508,19 @@ function Index() {
                 <article key={n.title} data-reveal className="min-w-0 md:col-span-2">
                   {n.url && n.cover ? (
                     <Button asChild variant="ghost" className="group/guide block h-auto w-full overflow-hidden rounded-sm border border-border bg-card p-0 text-left whitespace-normal transition duration-300 hover:-translate-y-1 hover:border-primary motion-reduce:transform-none">
-                      <a href={n.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${n.title} in Notion (opens in a new tab)`}>
+                      <NoteImageLink note={n}>
                         <img {...previewImageProps(n.cover, "(min-width: 768px) 760px, calc(100vw - 48px)")} alt="IOE 1st Semester Guide cover with engineering books and drafting tools" loading="lazy" className="aspect-video w-full object-contain transition-transform duration-500 group-hover/guide:scale-[1.02] motion-reduce:transform-none" />
                         <span className="flex items-center justify-between gap-4 border-t border-border p-5 md:p-6">
                           <span className="min-w-0">
                             <span className="label block text-primary">{n.category}{n.date && ` · ${n.date}`}</span>
                             <span className="mt-3 block break-words font-serif text-3xl md:text-4xl">{n.title}</span>
                             <span className="portfolio-copy mt-3 block text-muted-foreground">{n.intro}</span>
-                            <span className="mt-5 flex items-center gap-2 text-base text-primary"><FileText className="size-4 shrink-0" aria-hidden="true" /> Open guide in Notion</span>
+                            <span className="mt-5 flex items-center gap-2 text-base text-primary"><FileText className="size-4 shrink-0" aria-hidden="true" /> {n.internalPath ? "Explore guide" : "Open guide in Notion"}</span>
                             {n.access && <span className="mt-2 block text-sm text-muted-foreground">{n.access}</span>}
                           </span>
                           <ArrowUpRight aria-hidden="true" className="size-6 shrink-0 text-primary transition-transform group-hover/guide:-translate-y-1 group-hover/guide:translate-x-1 motion-reduce:transform-none" />
                         </span>
-                      </a>
+                      </NoteImageLink>
                     </Button>
                   ) : (
                     <>

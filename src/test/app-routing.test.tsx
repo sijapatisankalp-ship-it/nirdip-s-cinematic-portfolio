@@ -14,4 +14,8 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+  it("matches the dedicated first-semester guide URL", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/ioe-1st-semester-guide").at(-1)?.routeId).toBe("/ioe-1st-semester-guide");
+  });
 });

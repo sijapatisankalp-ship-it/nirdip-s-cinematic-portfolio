@@ -14,7 +14,7 @@ describe("Portfolio search rules", () => {
 
   it("includes the public homepage but not the sitemap endpoint", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-    expect(sitemapStaticPaths(router)).toEqual(["/"]);
+    expect(sitemapStaticPaths(router)).toEqual(["/", "/ioe-1st-semester-guide"]);
   });
 
   it("does not invent a modification date without a page timestamp", () => {
