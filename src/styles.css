@@ -223,6 +223,16 @@ section[id]:not(#top) { --primary: var(--section-accent); --ring: var(--section-
   [data-reveal], .word > span { opacity: 1 !important; transform: none !important; }
 }
 
+/* Guide call-to-action pill */
+.guide-cta { box-shadow: 0 0 35px color-mix(in oklab, var(--about-accent) 45%, transparent); transition: box-shadow .4s, transform .4s cubic-bezier(.2,.7,.2,1); }
+.guide-cta:hover { box-shadow: 0 0 55px color-mix(in oklab, var(--about-accent) 68%, transparent); transform: translateY(-2px); }
+.guide-cta-arrow { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.guide-cta:hover .guide-cta-arrow { transform: translate(2px, -2px); }
+@media (prefers-reduced-motion: reduce) {
+  .guide-cta, .guide-cta:hover { transform: none; box-shadow: 0 0 35px color-mix(in oklab, var(--about-accent) 45%, transparent); }
+  .guide-cta-arrow, .guide-cta:hover .guide-cta-arrow { transform: none; }
+}
+
 /* Semester result badges */
 .result-badge { display:flex; flex-direction:column; gap:.15rem; padding:.6rem 1rem; border:1px solid var(--border); border-radius:.75rem; background:color-mix(in oklab, var(--section-accent, var(--primary)) 8%, transparent); transition:transform .35s cubic-bezier(.34,1.56,.64,1), border-color .3s, box-shadow .3s; opacity:0; transform:translateY(14px) scale(.92); }
 .journey-item.in .result-badge { opacity:1; transform:none; transition-delay:var(--d); }

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowUpRight, BookOpen, FileText, Library, Play, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, BookOpen, FileText, Library, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { semesterGuide } from "@/data/portfolio";
 import { previewImageProps } from "@/data/image-variants";
@@ -73,10 +73,12 @@ function SemesterGuidePage() {
             <p className="label text-about-accent">Study resources / TU · IOE / Nepal</p>
             <h1 id="guide-title" className="rise mt-6 max-w-3xl font-serif text-5xl leading-[1.05] sm:text-6xl md:text-7xl">IOE 1st Semester <span className="italic text-about-accent">Guide</span></h1>
             <p className="portfolio-copy mt-6 max-w-2xl text-foreground">A collection of subject-wise study resources for IOE first-semester engineering students, shared by Nirdip Sijapati.</p>
-            <Button asChild size="lg" className="mt-8 h-auto min-h-12 whitespace-normal rounded-sm bg-about-accent px-6 py-3 text-base text-background hover:bg-about-accent/90">
-              <a href={semesterGuide.notionURL} target="_blank" rel="noopener noreferrer">Explore Complete Guide <ArrowUpRight aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>
-            </Button>
-            <p className="mt-5 text-sm text-muted-foreground">Seven subjects · Resources on Notion</p>
+            <div className="mt-8 flex justify-center">
+              <Button asChild size="lg" className="guide-cta h-auto min-h-12 rounded-full bg-about-accent px-6 py-3.5 text-base font-medium tracking-tight text-background hover:bg-about-accent/90 sm:px-8">
+                <a href={semesterGuide.notionURL} target="_blank" rel="noopener noreferrer">{semesterGuide.ctaLabel} <ArrowUpRight aria-hidden="true" className="guide-cta-arrow" /><span className="sr-only"> (opens in a new tab)</span></a>
+              </Button>
+            </div>
+            <p className="mt-5 text-center text-sm text-muted-foreground">Seven subjects · Resources on Notion</p>
           </div>
         </section>
 
@@ -108,8 +110,8 @@ function SemesterGuidePage() {
 
         <section aria-labelledby="explore-title" className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-8 px-6 py-16">
           <div><h2 id="explore-title" className="font-serif text-4xl">Continue to the complete guide.</h2><p className="portfolio-copy mt-3 text-muted-foreground">Subject-wise resources, in one place on Notion.</p></div>
-          <Button asChild variant="outline" size="lg" className="h-auto min-h-12 whitespace-normal rounded-sm px-6 py-3 text-base hover:border-about-accent hover:bg-secondary">
-            <a href={semesterGuide.notionURL} target="_blank" rel="noopener noreferrer">Explore Complete Guide <ExternalLink aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>
+          <Button asChild size="lg" className="guide-cta h-auto min-h-12 rounded-full bg-about-accent px-6 py-3.5 text-base font-medium tracking-tight text-background hover:bg-about-accent/90 sm:px-8">
+            <a href={semesterGuide.notionURL} target="_blank" rel="noopener noreferrer">{semesterGuide.ctaLabel} <ArrowUpRight aria-hidden="true" className="guide-cta-arrow" /><span className="sr-only"> (opens in a new tab)</span></a>
           </Button>
         </section>
       </main>

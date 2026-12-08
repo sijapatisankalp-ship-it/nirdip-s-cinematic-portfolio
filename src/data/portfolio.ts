@@ -147,6 +147,7 @@ export const guideCoverVariants = {
 export const semesterGuide = {
   path: "/ioe-1st-semester-guide" as const,
   title: "IOE 1st Semester Guide",
+  ctaLabel: "Browse Subjects & Materials",
   notionURL: "https://giant-salto-8d5.notion.site/IOE-1st-semester-guide-1-42e50b837419802aad86f6cb09110081",
   cover: guideAssetURL(guideCover),
   shareImage: guideAssetURL(guide960),
