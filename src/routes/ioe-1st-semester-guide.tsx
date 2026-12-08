@@ -68,7 +68,7 @@ function SemesterGuidePage() {
       <main>
         <section aria-labelledby="guide-title" className="relative isolate overflow-hidden border-b border-border">
           <img {...cover} alt="IOE 1st Semester Guide preview with engineering textbooks, a notebook, compass and drafting tools" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover" />
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-background/80" />
+          <div aria-hidden="true" className="guide-hero-veil absolute inset-0 -z-10" />
           <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
             <p className="label text-about-accent">Study resources / TU · IOE / Nepal</p>
             <h1 id="guide-title" className="rise mt-6 max-w-3xl font-serif text-5xl leading-[1.05] sm:text-6xl md:text-7xl">IOE 1st Semester <span className="italic text-about-accent">Guide</span></h1>

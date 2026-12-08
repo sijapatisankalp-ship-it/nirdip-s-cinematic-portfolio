@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Hide the guide cover's baked-in title behind the live headline with a left-weighted hero backdrop; verified desktop and phone hero rendering
 - [x] Add dedicated IOE first-semester guide page, homepage link, page-specific search metadata and sitemap inclusion; verified public Notion access, original homepage identity and desktop/mobile navigation
 - [x] Add IOE semester-guide search keywords and factual visible description while preserving homepage identity; verified browser tags, cover and five existing tests
 - [x] Add Notion semester-guide highlight with a cinematic cover and responsive images
