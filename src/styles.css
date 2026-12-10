@@ -254,10 +254,12 @@ section[id]:not(#top) { --primary: var(--section-accent); --ring: var(--section-
 /* Semester result badges */
 .result-badge { display:flex; flex-direction:column; gap:.15rem; padding:.6rem 1rem; border:1px solid var(--border); border-radius:.75rem; background:color-mix(in oklab, var(--section-accent, var(--primary)) 8%, transparent); transition:transform .35s cubic-bezier(.34,1.56,.64,1), border-color .3s, box-shadow .3s; opacity:0; transform:translateY(14px) scale(.92); }
 .journey-item.in .result-badge { opacity:1; transform:none; transition-delay:var(--d); }
-.result-badge:hover { transform:translateY(-4px) scale(1.06) !important; border-color:var(--section-accent, var(--primary)); box-shadow:0 10px 30px -12px var(--section-accent, var(--primary)); }
 .result-badge[data-pending="true"] { border-style:dashed; background:transparent; }
 .result-badge[data-pending="true"] span:last-child { color:var(--muted-foreground); }
-.result-badge[data-pending="true"]:hover { transform:translateY(-4px) scale(1.03) !important; box-shadow:none; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .result-badge:hover { transform:translateY(-4px) scale(1.06) !important; border-color:var(--section-accent, var(--primary)); box-shadow:0 10px 30px -12px var(--section-accent, var(--primary)); }
+  .result-badge[data-pending="true"]:hover { transform:translateY(-4px) scale(1.03) !important; box-shadow:none; }
+}
 
 /* Curtain slide & reveal between sections */
 section[id]:not(#top) { position:relative; }
@@ -287,7 +289,7 @@ section[id]:not(#top):has(.section-heading.in)::before { transform:scaleX(1); }
   .project-number { width: fit-content; transform-origin: left center; }
   .project-number.touch-in { animation: touch-number-pop .8s cubic-bezier(.2,.7,.2,1) both; }
   .result-badge.touch-in { animation: touch-badge-pop .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0ms); border-color: var(--section-accent, var(--primary)); }
-  .section-title-button.touch-in::after { transform: scaleX(1); opacity: 1; }
+  .section-heading.touch-in .section-title-button::after { transform: scaleX(1); opacity: 1; }
   .work-frame.touch-in, #credentials article > button.touch-in { border-color: var(--section-accent, var(--primary)); }
   .work-frame.touch-in img { filter: grayscale(0); }
   .work-frame.touch-in > span:last-child { opacity: 1; }

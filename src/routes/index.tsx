@@ -166,7 +166,7 @@ function Index() {
     const touchObserver = touch && !reduce ? new IntersectionObserver((entries) => {
       entries.forEach((entry) => entry.target.classList.toggle("touch-in", entry.isIntersecting));
     }, { threshold: 0.25, rootMargin: "0px 0px -40px 0px" }) : null;
-    document.querySelectorAll(".result-badge, .project-number, .work-frame, #credentials article > button, .section-title-button").forEach((el) => touchObserver?.observe(el));
+    document.querySelectorAll(".result-badge, .project-number, .work-frame, #credentials article > button, .section-heading").forEach((el) => touchObserver?.observe(el));
     const sectionObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) setActiveSection(`#${entry.target.id}`);

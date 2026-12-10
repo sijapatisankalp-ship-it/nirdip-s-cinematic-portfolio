@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Audit 360/390/430px phone taps and replay effects; fixed sticky badge enlargement and preserved heading accents after replay; verified dialogs, desktop hover and reduced motion
 - [x] Add touch-only in-view accents and tap feedback without changing desktop animation behavior; verified phone, desktop, image dialogs and reduced-motion modes
 - [x] Hide the guide cover's baked-in title behind the live headline with a left-weighted hero backdrop; verified desktop and phone hero rendering
 - [x] Add dedicated IOE first-semester guide page, homepage link, page-specific search metadata and sitemap inclusion; verified public Notion access, original homepage identity and desktop/mobile navigation
