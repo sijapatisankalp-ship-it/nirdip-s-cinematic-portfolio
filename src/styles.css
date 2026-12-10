@@ -271,3 +271,27 @@ section[id]:not(#top):has(.section-heading.in)::before { transform:scaleX(1); }
   .result-badge, .section-heading .section-statement .word > span { opacity:1; transform:none; clip-path:none; transition:none; }
   section[id]:not(#top)::before { transform:scaleX(1); transition:none; }
 }
+
+/* Touch-only accents: finite entrance motion, never a continuous scroll loop. */
+@keyframes touch-number-pop {
+  0% { transform: translateY(10px) rotate(0deg) scale(.94); }
+  55% { transform: translateY(-3px) rotate(-6deg) scale(1.12); }
+  100% { transform: none; }
+}
+@keyframes touch-badge-pop {
+  0% { opacity: .6; transform: translateY(10px) scale(.94); }
+  60% { opacity: 1; transform: translateY(-3px) scale(1.04); }
+  100% { opacity: 1; transform: none; }
+}
+@media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .project-number { width: fit-content; transform-origin: left center; }
+  .project-number.touch-in { animation: touch-number-pop .8s cubic-bezier(.2,.7,.2,1) both; }
+  .result-badge.touch-in { animation: touch-badge-pop .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0ms); border-color: var(--section-accent, var(--primary)); }
+  .section-title-button.touch-in::after { transform: scaleX(1); opacity: 1; }
+  .work-frame.touch-in, #credentials article > button.touch-in { border-color: var(--section-accent, var(--primary)); }
+  .work-frame.touch-in img { filter: grayscale(0); }
+  .work-frame.touch-in > span:last-child { opacity: 1; }
+  .work-frame, #credentials article > button, .guide-cta, .section-title-button { transition-duration: .25s; }
+  .work-frame:active, #credentials article > button:active, .guide-cta:active, .section-title-button:active { transform: scale(.97); }
+  #contact a:active { transform: scale(.97); }
+}

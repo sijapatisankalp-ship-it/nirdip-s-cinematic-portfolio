@@ -118,6 +118,7 @@ function Index() {
   const lastNameRef = useRef<HTMLElement>(null);
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const touch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
     let raf = 0;
     let maxScroll = 0;
     let previousHeroOffset = -1;
@@ -158,9 +159,14 @@ function Index() {
           e.target.classList.remove("in");
         }
       }),
-      { threshold: 0.15 },
+      // Tall project entries can exceed a phone viewport; reveal on entry there.
+      touch ? { threshold: 0, rootMargin: "0px 0px -40px 0px" } : { threshold: 0.15 },
     );
     document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+    const touchObserver = touch && !reduce ? new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.target.classList.toggle("touch-in", entry.isIntersecting));
+    }, { threshold: 0.25, rootMargin: "0px 0px -40px 0px" }) : null;
+    document.querySelectorAll(".result-badge, .project-number, .work-frame, #credentials article > button, .section-title-button").forEach((el) => touchObserver?.observe(el));
     const sectionObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) setActiveSection(`#${entry.target.id}`);
@@ -174,6 +180,7 @@ function Index() {
       sectionObserver.disconnect();
       window.removeEventListener("scroll", onScroll);
       io.disconnect();
+      touchObserver?.disconnect();
     };
   }, []);
   return (
@@ -375,7 +382,7 @@ function Index() {
           <div className="divide-y divide-border border-y border-border">
             {projects.map((p) => (
               <article key={p.no} data-reveal className="group grid gap-8 py-12 transition-colors hover:bg-card/60 md:grid-cols-[80px_1fr_1fr] md:px-4">
-                <span className="font-serif text-4xl italic text-primary transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-125">{p.no}</span>
+                <span className="project-number font-serif text-4xl italic text-primary transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-125">{p.no}</span>
                 <div>
                   <p className="label text-muted-foreground">{p.category}</p>
                   <h3 className="mt-3 break-words font-serif text-3xl transition-transform duration-500 group-hover:translate-x-1 md:text-4xl">

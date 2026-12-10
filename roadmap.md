@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Add touch-only in-view accents and tap feedback without changing desktop animation behavior; verified phone, desktop, image dialogs and reduced-motion modes
 - [x] Hide the guide cover's baked-in title behind the live headline with a left-weighted hero backdrop; verified desktop and phone hero rendering
 - [x] Add dedicated IOE first-semester guide page, homepage link, page-specific search metadata and sitemap inclusion; verified public Notion access, original homepage identity and desktop/mobile navigation
 - [x] Add IOE semester-guide search keywords and factual visible description while preserving homepage identity; verified browser tags, cover and five existing tests
