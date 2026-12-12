@@ -10,6 +10,7 @@ import guide960 from "@/assets/ioe-guide-960.webp.asset.json";
 const img = (name: string) => `/images/${name}`;
 
 export const LINKS = {
+  contactForm: "https://forms.gle/vD3GFsfroAcZQvVS7",
   linkedin: "https://www.linkedin.com/in/nirdip-sijapati-043a15391/",
   github: "https://github.com/sijapatisankalp-ship-it",
   email: "nirdipsijapati@gmail.com",

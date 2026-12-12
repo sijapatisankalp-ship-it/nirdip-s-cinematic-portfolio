@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ArrowDown, Menu, X, Maximize2, ChevronLeft, ChevronRight, Images, FileText } from "lucide-react";
+import { ArrowUpRight, ArrowDown, Menu, X, Maximize2, ChevronLeft, ChevronRight, Images, FileText, Send, Linkedin, Github, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import type { Credential, Project, Note } from "@/data/portfolio";
@@ -545,20 +545,32 @@ function Index() {
 
       {/* CONTACT */}
       <section id="contact" className="scroll-mt-24 border-t border-border px-6 py-32 text-center">
-        <SectionHead idx="08" label="Contact" title="Have something worth building?" />
-        <p className="portfolio-copy interactive-copy mx-auto max-w-2xl text-muted-foreground">
-          I'm interested in connecting with people who value engineering, practical learning, thoughtful design and useful technology.
-        </p>
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
-          {LINKS.email && (
-            <a href={`mailto:${LINKS.email}`} className="rounded-full bg-foreground px-6 py-3 text-sm text-background">Email</a>
-          )}
-          <a href={LINKS.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm hover:border-primary hover:text-primary">
-            LinkedIn <ArrowUpRight className="h-4 w-4" />
+        <div className="contact-card mx-auto max-w-5xl rounded-2xl border px-6 py-12 sm:px-12 sm:py-16">
+          <SectionHead idx="08" label="Contact" title="Have a Question?" />
+          <p className="portfolio-copy mx-auto max-w-2xl text-muted-foreground">
+            I'd love to hear from you. Click below to send me a message through Google Forms.
+          </p>
+          <a href={LINKS.contactForm} target="_blank" rel="noopener noreferrer" className="contact-send mt-8 inline-flex items-center justify-center gap-3 rounded-2xl px-8 py-5 text-lg font-semibold">
+            <Send className="h-5 w-5" aria-hidden="true" /> Send Message
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
-          <a href={LINKS.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm hover:border-primary hover:text-primary">
-            GitHub <ArrowUpRight className="h-4 w-4" />
-          </a>
+          <p className="mt-3 text-sm text-muted-foreground">Opens Google Forms in a new tab</p>
+          <div className="mt-10 border-t border-border pt-8">
+            <p className="label text-muted-foreground">Find me on</p>
+            <div className="mt-5 flex flex-wrap justify-center gap-4">
+              <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" className="contact-social inline-flex h-14 w-14 items-center justify-center rounded-xl border">
+                <Linkedin className="h-6 w-6" aria-hidden="true" />
+              </a>
+              <a href={LINKS.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" className="contact-social inline-flex h-14 w-14 items-center justify-center rounded-xl border">
+                <Github className="h-6 w-6" aria-hidden="true" />
+              </a>
+              {LINKS.email && (
+                <a href={`mailto:${LINKS.email}`} aria-label="Email" title="Email" className="contact-social inline-flex h-14 w-14 items-center justify-center rounded-xl border">
+                  <Mail className="h-6 w-6" aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          </div>
         </div>
       </section>
       <Dialog open={selectedCertificate !== null} onOpenChange={(isOpen) => { if (!isOpen) setSelectedCertificate(null); }}>

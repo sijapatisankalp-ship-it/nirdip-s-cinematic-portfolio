@@ -195,6 +195,26 @@ section[id]:not(#top) { --primary: var(--section-accent); --ring: var(--section-
 #contact .section-title-button { transform-origin: center; }
 #contact .section-title-button::after { transform-origin: center; }
 #contact .section-statement { margin-inline: auto; }
+.contact-card {
+  --contact-card-accent: var(--about-accent);
+  border-color: color-mix(in oklab, var(--contact-card-accent) 22%, var(--border));
+  background-color: color-mix(in oklab, var(--contact-card-accent) 4%, var(--card));
+  background-image: linear-gradient(color-mix(in oklab, var(--contact-card-accent) 4%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, var(--contact-card-accent) 4%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.contact-card .section-heading { margin-bottom: 1.5rem; }
+.contact-send {
+  background: var(--contact-card-accent);
+  color: var(--background);
+  box-shadow: 0 0 36px color-mix(in oklab, var(--contact-card-accent) 22%, transparent);
+}
+.contact-social {
+  border-color: color-mix(in oklab, var(--contact-card-accent) 18%, var(--border));
+  color: var(--muted-foreground);
+  background: color-mix(in oklab, var(--contact-card-accent) 7%, var(--card));
+}
+.contact-social:hover { color: var(--contact-card-accent); border-color: var(--contact-card-accent); }
+.contact-card a:focus-visible { outline: 2px solid var(--contact-card-accent); outline-offset: 5px; }
 #about dl > div { transition: background .3s, transform .3s; }
 #about dl > div:hover { background: color-mix(in oklab, var(--section-accent) 8%, transparent); transform: translateY(-4px); }
 #work article:hover, #credentials article:hover { border-color: var(--section-accent); }
