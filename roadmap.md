@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Enlarge the Contact section heading above the existing Google Form card; verified desktop/phone placement, unchanged form link, no overflow and all 10 regression tests.
 - [x] Add homepage Google Form contact card; verified heading reveal, desktop/phone layout, new-tab Google Form navigation and all 10 regression tests.
 - [x] Audit 360/390/430px phone taps and replay effects; fixed sticky badge enlargement and preserved heading accents after replay; verified dialogs, desktop hover and reduced motion
 - [x] Add touch-only in-view accents and tap feedback without changing desktop animation behavior; verified phone, desktop, image dialogs and reduced-motion modes

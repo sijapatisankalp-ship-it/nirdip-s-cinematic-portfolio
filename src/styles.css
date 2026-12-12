@@ -192,6 +192,8 @@ section[id]:not(#top) { --primary: var(--section-accent); --ring: var(--section-
 }
 .section-heading.in .section-title-button { animation: section-pop .75s cubic-bezier(.2,.7,.2,1) both; }
 #contact .section-name { justify-content: center; }
+#contact .section-name h2 { font-size: clamp(3rem, 6vw, 4.5rem); }
+#contact .section-name .label { font-size: clamp(1.125rem, 2vw, 1.5rem); }
 #contact .section-title-button { transform-origin: center; }
 #contact .section-title-button::after { transform-origin: center; }
 #contact .section-statement { margin-inline: auto; }
@@ -202,7 +204,6 @@ section[id]:not(#top) { --primary: var(--section-accent); --ring: var(--section-
   background-image: linear-gradient(color-mix(in oklab, var(--contact-card-accent) 4%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, var(--contact-card-accent) 4%, transparent) 1px, transparent 1px);
   background-size: 48px 48px;
 }
-.contact-card .section-heading { margin-bottom: 1.5rem; }
 .contact-send {
   background: var(--contact-card-accent);
   color: var(--background);

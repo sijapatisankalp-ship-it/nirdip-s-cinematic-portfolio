@@ -24,3 +24,4 @@
 - Scope touch entrance and press effects to coarse non-hover pointers, respect reduced motion, and reveal tall entries on viewport entry; this preserves desktop behavior and avoids hidden mobile content.
 - Observe stable section-heading containers for touch accents and restrict badge hover transforms to hover-capable devices; this prevents replay replacements losing accents and touch taps leaving sticky enlargement.
 - Keep the homepage contact destination in shared portfolio links and render only supplied social destinations; this avoids broken or placeholder actions.
+- Keep the Contact section heading outside its question card and scope its larger typography to Contact; this preserves other section styles.

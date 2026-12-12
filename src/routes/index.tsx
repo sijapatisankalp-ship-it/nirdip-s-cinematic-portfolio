@@ -545,8 +545,9 @@ function Index() {
 
       {/* CONTACT */}
       <section id="contact" className="scroll-mt-24 border-t border-border px-6 py-32 text-center">
+        <SectionHead idx="08" label="Contact" title="Have something worth building?" />
         <div className="contact-card mx-auto max-w-5xl rounded-2xl border px-6 py-12 sm:px-12 sm:py-16">
-          <SectionHead idx="08" label="Contact" title="Have a Question?" />
+          <h3 className="mb-6 font-serif text-4xl sm:text-5xl">Have a Question?</h3>
           <p className="portfolio-copy mx-auto max-w-2xl text-muted-foreground">
             I'd love to hear from you. Click below to send me a message through Google Forms.
           </p>
