@@ -3,9 +3,7 @@
 n:https://www.linkedin.com/in/nirdip-sijapati-043a15391/ NIRDIP SIJAPATI — CINEMATIC PERSONAL PORTFOLIO
 
 the screen recoridnf is a reference theme for my portdolio
-
-This project was built with [Lovable](https://lovable.dev).
-
+site-https://www.nirdipsijapati.com.np/
 ## Build 
 
 
